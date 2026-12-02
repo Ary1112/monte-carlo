@@ -1412,43 +1412,56 @@
       color: var(--text-dim);
     }
 
-    /* COMPOUNDING MATRIX TABLE (SIMPLIFIED BORDERS & FLAT DATA) */
+    /* COMPOUNDING MATRIX TABLE (COMPACT) */
+    .compounding-matrix-panel {
+      padding: 0.75rem 1rem !important;
+      max-width: 1060px;
+      width: 100%;
+    }
+    .compounding-matrix-panel .panel-header-row {
+      margin-bottom: 0.5rem;
+    }
+    .compounding-matrix-panel .panel-header-title {
+      font-size: 0.8rem;
+    }
     .table-scroll-area {
       overflow-x: auto;
-      max-height: 230px;
+      max-height: 165px;
       scrollbar-width: thin;
       scrollbar-color: var(--border-subtle) transparent;
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 7px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       text-align: right;
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
     }
     th {
       background: var(--bg-surface);
       color: var(--text-muted);
       font-weight: 600;
       text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      padding: 0.65rem 0.85rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.03em;
+      padding: 0.42rem 0.55rem;
       position: sticky;
       top: 0;
       border-bottom: 1px solid var(--border-subtle);
       z-index: 1;
+      white-space: nowrap;
     }
     th:first-child, td:first-child { text-align: left; }
     td {
-      padding: 0.6rem 0.85rem;
+      padding: 0.36rem 0.55rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       font-feature-settings: "tnum" 1, "zero" 0;
       font-variant-numeric: tabular-nums;
       font-weight: 400;
       color: var(--text-main);
+      white-space: nowrap;
     }
     [data-theme="light"] td {
       border-bottom: 1px solid rgba(28, 25, 23, 0.06);
@@ -2821,93 +2834,11 @@
     </div>
   </div>
 
-  <!-- LOWER ANALYTICS ROW: EXECUTION INSPECTOR + QUANT RISK & VARIANCE -->
-  <div class="lower-analytics-grid">
-    <!-- EXECUTION INSPECTOR DECK -->
-    <div class="panel-card" style="padding:1.15rem;">
-      <div class="cal-inspector-deck" id="calInspectorDeck" style="margin-top:0; border:none; padding:0; background:transparent;">
-        <div class="cal-inspector-header">
-          <div style="display:flex; align-items:center; gap:0.6rem;">
-            <span style="font-size:1.15rem;">🔍</span>
-            <div>
-              <div class="cal-inspector-title" id="inspectorTitle">📅 Daily Trade &amp; Execution Inspector</div>
-              <div class="cal-inspector-subtitle" id="inspectorSubtitle">Click any calendar cell above to drill down into exact trade executions</div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;" id="inspectorHeaderBadges">
-            <span class="badge" id="inspectorBadgeTrades">0 Trades</span>
-            <span class="pill-pct pill-blue" id="inspectorBadgePnL">$0.00</span>
-            <button class="cal-nav-btn" id="inspectorOpenModalBtn" onclick="openActiveDayModal()" style="font-size:0.75rem; padding:0.25rem 0.65rem; display:none;">View Modal &rarr;</button>
-          </div>
-        </div>
-
-        <div id="inspectorContent"></div>
-      </div>
-    </div>
-
-    <!-- QUANT RISK & VARIANCE CHIPS -->
-    <div class="panel-card" style="padding:1.15rem;">
-      <div class="panel-header-row" style="margin-bottom:0.85rem;">
-        <span class="panel-header-title">⚡ Quant Risk &amp; Variance</span>
-        <span style="font-size:0.75rem; color:var(--text-muted);" id="quantRiskIterSub">1,000 Iterations</span>
-      </div>
-      <div class="compact-metrics-grid">
-        <div class="metric-chip">
-          <span class="chip-title">Median Net P&amp;L</span>
-          <div class="chip-value val-blue" id="statMedianNet">+$12,389</div>
-          <span class="chip-sub" id="statMedianBal">Final: $15,389</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Best Case (P95)</span>
-          <div class="chip-value val-green" id="statBestNet">+$21,108</div>
-          <span class="chip-sub" id="statBestBal">Final: $24,108</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Worst Case (P5)</span>
-          <div class="chip-value" id="statWorstNet">+$6,581</div>
-          <span class="chip-sub" id="statWorstBal">Final: $9,581</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Median Max DD</span>
-          <div class="chip-value val-amber" id="statMedianDD">9.1%</div>
-          <span class="chip-sub" id="statWorstDD">Worst: 18.7%</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Max Loss Streak</span>
-          <div class="chip-value val-red" id="statMaxLossStreak">15 Losses</div>
-          <span class="chip-sub">Stress-test run</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Max Win Streak</span>
-          <div class="chip-value val-green" id="statMaxWinStreak">17 Wins</div>
-          <span class="chip-sub">Peak hot streak</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Risk of Ruin</span>
-          <div class="chip-value" id="statRiskOfRuin">0.0%</div>
-          <span class="chip-sub">&gt;50% drawdown</span>
-        </div>
-
-        <div class="metric-chip">
-          <span class="chip-title">Odds &gt;20% DD</span>
-          <div class="chip-value val-amber" id="statProbDD20">0.0%</div>
-          <span class="chip-sub">Pain point odds</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MONTHLY / WEEKLY COMPOUNDING MATRIX (FULL WIDTH) -->
-  <div class="panel-card" style="padding:1.15rem;">
-    <div class="panel-header-row" style="margin-bottom:0.85rem;">
+  <!-- MONTHLY / WEEKLY COMPOUNDING MATRIX (COMPACT) -->
+  <div class="panel-card compounding-matrix-panel">
+    <div class="panel-header-row">
       <span class="panel-header-title" id="tableMatrixTitle">📊 Weekly Compounding Matrix</span>
-      <span style="font-size:0.75rem; color:var(--text-muted);" id="tableTotalTradesSummary">80 Total Trades</span>
+      <span style="font-size:0.72rem; color:var(--text-muted);" id="tableTotalTradesSummary">80 Total Trades</span>
     </div>
     <div class="table-scroll-area">
       <table>
@@ -3635,33 +3566,49 @@
     const bestNet = p95 - init;
     const worstNet = p5 - init;
 
-    // Update Quant Risk & Variance Chips
+    // Update Quant Risk & Variance Chips (if present)
     const medEl = document.getElementById('statMedianNet');
-    medEl.textContent = (medianNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(medianNet)).toLocaleString();
-    medEl.className = 'chip-value ' + (medianNet >= 0 ? 'val-blue' : 'val-red');
-    document.getElementById('statMedianBal').textContent = `Final: $${Math.round(p50).toLocaleString()}`;
+    if (medEl) {
+      medEl.textContent = (medianNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(medianNet)).toLocaleString();
+      medEl.className = 'chip-value ' + (medianNet >= 0 ? 'val-blue' : 'val-red');
+    }
+    const medBalEl = document.getElementById('statMedianBal');
+    if (medBalEl) medBalEl.textContent = `Final: $${Math.round(p50).toLocaleString()}`;
 
     const bestEl = document.getElementById('statBestNet');
-    bestEl.textContent = (bestNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(bestNet)).toLocaleString();
-    bestEl.className = 'chip-value ' + (bestNet >= 0 ? 'val-green' : 'val-red');
-    document.getElementById('statBestBal').textContent = `Final: $${Math.round(p95).toLocaleString()}`;
+    if (bestEl) {
+      bestEl.textContent = (bestNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(bestNet)).toLocaleString();
+      bestEl.className = 'chip-value ' + (bestNet >= 0 ? 'val-green' : 'val-red');
+    }
+    const bestBalEl = document.getElementById('statBestBal');
+    if (bestBalEl) bestBalEl.textContent = `Final: $${Math.round(p95).toLocaleString()}`;
 
     const worstEl = document.getElementById('statWorstNet');
-    worstEl.textContent = (worstNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(worstNet)).toLocaleString();
-    worstEl.className = 'chip-value ' + (worstNet >= 0 ? 'val-green' : 'val-red');
-    document.getElementById('statWorstBal').textContent = `Final: $${Math.round(p5).toLocaleString()}`;
+    if (worstEl) {
+      worstEl.textContent = (worstNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(worstNet)).toLocaleString();
+      worstEl.className = 'chip-value ' + (worstNet >= 0 ? 'val-green' : 'val-red');
+    }
+    const worstBalEl = document.getElementById('statWorstBal');
+    if (worstBalEl) worstBalEl.textContent = `Final: $${Math.round(p5).toLocaleString()}`;
 
-    document.getElementById('statMedianDD').textContent = `-${medianDD.toFixed(1)}%`;
-    document.getElementById('statWorstDD').textContent = `Worst: -${worstDD.toFixed(1)}%`;
+    const medDdEl = document.getElementById('statMedianDD');
+    if (medDdEl) medDdEl.textContent = `-${medianDD.toFixed(1)}%`;
+    const worstDdEl = document.getElementById('statWorstDD');
+    if (worstDdEl) worstDdEl.textContent = `Worst: -${worstDD.toFixed(1)}%`;
 
-    document.getElementById('statMaxLossStreak').textContent = `${totalMaxLossStreak} Losses`;
-    document.getElementById('statMaxWinStreak').textContent = `${totalMaxWinStreak} Wins`;
+    const maxLossEl = document.getElementById('statMaxLossStreak');
+    if (maxLossEl) maxLossEl.textContent = `${totalMaxLossStreak} Losses`;
+    const maxWinEl = document.getElementById('statMaxWinStreak');
+    if (maxWinEl) maxWinEl.textContent = `${totalMaxWinStreak} Wins`;
 
     const ruinEl = document.getElementById('statRiskOfRuin');
-    ruinEl.textContent = `${lastSimResults.ruinRate.toFixed(1)}%`;
-    ruinEl.className = 'chip-value ' + (lastSimResults.ruinRate > 5 ? 'val-red' : (lastSimResults.ruinRate > 0 ? 'val-amber' : 'val-green'));
+    if (ruinEl) {
+      ruinEl.textContent = `${lastSimResults.ruinRate.toFixed(1)}%`;
+      ruinEl.className = 'chip-value ' + (lastSimResults.ruinRate > 5 ? 'val-red' : (lastSimResults.ruinRate > 0 ? 'val-amber' : 'val-green'));
+    }
 
-    document.getElementById('statProbDD20').textContent = `${lastSimResults.dd20Rate.toFixed(1)}%`;
+    const probDd20El = document.getElementById('statProbDD20');
+    if (probDd20El) probDd20El.textContent = `${lastSimResults.dd20Rate.toFixed(1)}%`;
 
     // Update Main Stats Panel (100% Monte Carlo Simulated Data Only - Table & Cards)
     const headerIterEl = document.getElementById('headerIterBadge');
@@ -4225,8 +4172,11 @@
           `;
 
           if (dayTrades.length > 0) {
-            cell.addEventListener('click', () => inspectCalendarDay(dateStr, dayTrades, dayPnL, cell));
-            cell.addEventListener('dblclick', () => openDayModal(dateStr, dayTrades, dayPnL));
+            cell.addEventListener('click', () => {
+              document.querySelectorAll('.cal-day-cell').forEach(c => c.classList.remove('active-selected-day'));
+              cell.classList.add('active-selected-day');
+              openDayModal(dateStr, dayTrades, dayPnL);
+            });
           }
 
           grid.appendChild(cell);
@@ -4652,6 +4602,7 @@
     // Update active highlight on calendar cells
     document.querySelectorAll('.cal-day-cell').forEach(c => c.classList.remove('active-selected-day'));
     if (cellElem) cellElem.classList.add('active-selected-day');
+    if (!document.getElementById('inspectorContent')) return;
 
     const dt = new Date(dateStr + 'T00:00:00');
     const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -4719,6 +4670,7 @@
 
   function renderMonthInspectorSummary(monthTrades, year, month) {
     activeInspectedDay = null;
+    if (!document.getElementById('inspectorContent')) return;
     const modalBtn = document.getElementById('inspectorOpenModalBtn');
     if (modalBtn) modalBtn.style.display = 'none';
 
