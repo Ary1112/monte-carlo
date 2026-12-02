@@ -556,62 +556,75 @@
     }
 
     /* ==============================================================
-       TOP LEVEL SPLIT: STRATEGY PARAMETERS (LEFT) & MAIN STATS (RIGHT)
+       BENTO TOP & BOTTOM ROWS INSIDE RIGHT WORKSPACE
        ============================================================== */
-    .strategy-stats-split-grid {
+    .bento-top-row {
       display: grid;
-      grid-template-columns: minmax(280px, 0.88fr) minmax(350px, 1.22fr);
+      grid-template-columns: minmax(340px, 1.16fr) minmax(300px, 1fr);
       gap: 1rem;
       align-items: stretch;
       width: 100%;
     }
-    @media (max-width: 960px) {
-      .strategy-stats-split-grid {
+    @media (max-width: 1060px) {
+      .bento-top-row {
         grid-template-columns: 1fr;
       }
     }
 
-    /* SECOND ROW SPLIT: SHORTER EQUITY CURVE (LEFT) & 3x3 CURRENT STATS (RIGHT) */
-    .chart-current-split-grid {
+    .bento-bottom-row {
       display: grid;
-      grid-template-columns: minmax(320px, 1.38fr) minmax(270px, 1fr);
+      grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.08fr);
       gap: 1rem;
       align-items: stretch;
       width: 100%;
     }
     @media (max-width: 1120px) {
-      .chart-current-split-grid {
+      .bento-bottom-row {
         grid-template-columns: 1fr;
       }
     }
 
-    .params-panel, .current-stats-panel, .stats-table-panel, .chart-panel {
+    .lower-analytics-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.95fr) minmax(360px, 1.25fr);
+      gap: 1rem;
+      align-items: stretch;
+      width: 100%;
+    }
+    @media (max-width: 1120px) {
+      .lower-analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .params-panel, .current-stats-panel, .stats-table-panel, .chart-panel, .calendar-full-column-panel {
       display: flex;
       flex-direction: column;
       height: 100%;
       min-width: 0;
     }
-    .strategy-stats-split-grid .panel-card,
-    .chart-current-split-grid .panel-card {
-      padding: 1rem 1.15rem;
+    .bento-top-row .panel-card,
+    .bento-bottom-row .panel-card,
+    .sidebar-params-column .panel-card {
+      padding: 0.95rem 1.05rem;
     }
     .params-panel .panel-header-row,
     .current-stats-panel .panel-header-row,
     .stats-table-panel .panel-header-row,
-    .chart-panel .panel-header-row {
-      margin-bottom: 0.7rem;
-      min-height: 36px;
+    .chart-panel .panel-header-row,
+    .calendar-full-column-panel .panel-header-row {
+      margin-bottom: 0.65rem;
+      min-height: 32px;
       gap: 0.4rem;
     }
-    .strategy-stats-split-grid .panel-header-title,
-    .chart-current-split-grid .panel-header-title {
-      font-size: 0.82rem;
+    .main-dashboard-grid .panel-header-title {
+      font-size: 0.8rem;
       letter-spacing: 0.03em;
     }
     .stats-panel-subtitle {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
-      margin-top: 0.1rem;
+      margin-top: 0.08rem;
       line-height: 1.2;
     }
 
@@ -642,15 +655,16 @@
     }
     .exec-matrix-table td {
       border: 1px solid var(--border-subtle);
-      padding: 0.58rem 0.72rem;
+      padding: 0.55rem 0.65rem;
       vertical-align: middle;
+      text-align: center !important;
       width: 33.333%;
       height: 25%;
       transition: background-color 0.15s ease;
     }
     .exec-matrix-table.exec-matrix-3x3 td {
       height: 33.333%;
-      padding: 0.65rem 0.72rem;
+      padding: 0.65rem 0.65rem;
     }
     [data-theme="glass"] .exec-matrix-table {
       background: rgba(12, 17, 35, 0.52);
@@ -694,23 +708,26 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.25rem;
+      align-items: center;
+      text-align: center;
+      gap: 0.22rem;
       width: 100%;
     }
     .matrix-label {
       color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 500;
       text-transform: capitalize;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       line-height: 1.2;
     }
     .matrix-val {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--text-main);
       font-feature-settings: "tnum" 1;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
@@ -963,37 +980,62 @@
 
     
     /* ==============================================================
-       MAIN 2-COLUMN DASHBOARD LAYOUT (COMPACT 40% NARROWER CALENDAR)
+       MAIN BENTO DASHBOARD: SIDEBAR PARAMETERS (LEFT) + 2-ROW WORKSPACE (RIGHT)
        ============================================================== */
     .main-dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(600px, 65%) minmax(340px, 35%);
-      gap: 1.15rem;
+      grid-template-columns: minmax(230px, 260px) minmax(0, 1fr);
+      gap: 1rem;
       align-items: stretch;
       width: 100%;
     }
-    @media (max-width: 1100px) {
+    @media (max-width: 1020px) {
       .main-dashboard-grid {
         grid-template-columns: 1fr;
       }
     }
-    .left-dashboard-column {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      min-width: 0;
-    }
-    .right-dashboard-column {
+    .sidebar-params-column {
       display: flex;
       flex-direction: column;
       min-width: 0;
       height: 100%;
     }
-    .calendar-full-column-panel {
+    .workspace-bento-column {
       display: flex;
       flex-direction: column;
-      height: 100%;
-      min-height: 100%;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .sidebar-reroll-btn {
+      margin-top: 0.75rem;
+      width: 100%;
+      padding: 0.62rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sidebar-reroll-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+    .sidebar-reroll-btn:active {
+      transform: translateY(0);
+    }
+    [data-theme="glass"] .sidebar-reroll-btn {
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
     }
 
     /* ==============================================================
@@ -1076,31 +1118,34 @@
     }
 
     /* ==============================================================
-       STRATEGY PARAMETERS: COMPACT 2x4 CARD MODULES
+       STRATEGY PARAMETERS: 1-COLUMN SIDEBAR STACK
        ============================================================== */
     .controls-inner-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(4, 1fr);
-      gap: 0.42rem;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
       flex: 1;
-      height: 100%;
+      align-content: start;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 1020px) {
+      .controls-inner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
       .controls-inner-grid {
         grid-template-columns: 1fr;
-        grid-template-rows: auto;
       }
     }
     .param-card {
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: 7px;
-      padding: 0.38rem 0.5rem;
+      padding: 0.48rem 0.65rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.28rem;
+      gap: 0.34rem;
       min-height: 0;
       min-width: 0;
       transition: all 0.15s ease;
@@ -1108,20 +1153,19 @@
     }
     .param-card:hover {
       border-color: var(--border-strong);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
     .param-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.35rem;
       min-width: 0;
     }
     .param-card-label {
       display: flex;
       align-items: center;
-      gap: 0.28rem;
+      gap: 0.32rem;
       min-width: 0;
       overflow: hidden;
     }
@@ -1130,7 +1174,7 @@
       line-height: 1;
     }
     .param-card-name {
-      font-size: 0.69rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-main);
       letter-spacing: -0.01em;
@@ -1147,15 +1191,15 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
-      padding: 0.12rem 0.32rem;
+      padding: 0.15rem 0.4rem;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-feature-settings: "tnum" 1;
       font-variant-numeric: tabular-nums;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-main);
       text-align: right;
-      width: 56px;
+      width: 68px;
       outline: none;
       transition: all 0.15s ease;
     }
@@ -1297,8 +1341,8 @@
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 295px;
-      height: 305px;
+      min-height: 290px;
+      height: 100%;
     }
     canvas {
       width: 100% !important;
@@ -1454,23 +1498,23 @@
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: 7px;
-      padding: 0.45rem 0.7rem;
-      margin-bottom: 0.75rem;
+      padding: 0.35rem 0.55rem;
+      margin-bottom: 0.5rem;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
     .cal-nav-group {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.32rem;
     }
     .cal-nav-btn {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      padding: 0.28rem 0.6rem;
+      padding: 0.22rem 0.5rem;
       border-radius: 5px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -1482,8 +1526,8 @@
     .cal-period-label {
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: 0.825rem;
-      min-width: 130px;
+      font-size: 0.76rem;
+      min-width: 112px;
       text-align: center;
       color: var(--text-main);
     }
@@ -1491,19 +1535,19 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      padding: 0.28rem 0.55rem;
+      padding: 0.22rem 0.45rem;
       border-radius: 5px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 500;
       outline: none;
     }
 
     .cal-stat-bar {
       display: flex;
-      gap: 0.35rem;
-      margin-bottom: 0.65rem;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
       flex-wrap: wrap;
-      font-size: 0.6875rem;
+      font-size: 0.68rem;
     }
     .cal-stat-chip {
       background: var(--bg-base);
@@ -1572,8 +1616,8 @@
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
-      min-height: 52px;
-      padding: 0.22rem 0.25rem;
+      min-height: 45px;
+      padding: 0.18rem 0.24rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1636,8 +1680,8 @@
       border: 1px solid var(--border-subtle);
       border-left: 2.5px solid var(--border-strong);
       border-radius: 4px;
-      min-height: 52px;
-      padding: 0.22rem 0.28rem;
+      min-height: 45px;
+      padding: 0.18rem 0.24rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2114,9 +2158,9 @@
     }
     .cal-trades-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 0.65rem;
-      max-height: 560px;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 0.55rem;
+      max-height: 310px;
       overflow-y: auto;
       padding-right: 0.35rem;
       scrollbar-width: thin;
@@ -2221,7 +2265,7 @@
     <div class="header-left">
       <div class="header-title">
         <h1>🎲 Monte Carlo Strategy Simulator</h1>
-        <span class="badge">1,000 Iterations</span>
+        <span class="badge" id="headerIterBadge">1,000 Iterations</span>
       </div>
       <div class="preset-group">
         <span class="preset-label">Presets:</span>
@@ -2250,176 +2294,178 @@
   </div>
 
   <!-- ==============================================================
-       MAIN 2-COLUMN DASHBOARD (AS SPECIFIED IN WIREFRAME IMAGE 2)
+       MAIN BENTO DASHBOARD (SIDEBAR PARAMETERS + 2x2 WORKSPACE BENTO)
        ============================================================== -->
   <div class="main-dashboard-grid">
 
-    <!-- LEFT COLUMN: BLUE CONTAINER [1, 2, 3, 4, 5] -->
-    <div class="left-dashboard-column">
-      <!-- TOP SPLIT: STRATEGY PARAMETERS (LEFT), CURRENT STATS (MID), MAIN STATS (RIGHT) -->
-      <div class="strategy-stats-split-grid">
-        <!-- 1. STRATEGY PARAMETERS (LEFT - COMPACT) -->
-        <div class="panel-card params-panel">
-          <div class="panel-header-row">
-            <div>
-              <span class="panel-header-title">Parameters</span>
-              <div class="stats-panel-subtitle">Risk &amp; compounding edge</div>
+    <!-- FAR LEFT SIDEBAR: PARAMETERS + RE-ROLL CTA -->
+    <div class="sidebar-params-column">
+      <div class="panel-card params-panel">
+        <div class="panel-header-row">
+          <span class="panel-header-title">Parameters</span>
+          <div style="display:flex; align-items:center; gap:0.35rem;">
+            <div class="cadence-switcher-pill">
+              <button class="cadence-btn" id="btnCadenceMonth" onclick="setCadence('month')">Mo</button>
+              <button class="cadence-btn active" id="btnCadenceWeek" onclick="setCadence('week')">Wk</button>
             </div>
-            <div style="display:flex; align-items:center; gap:0.35rem;">
-              <!-- CADENCE SWITCHER (MONTHS VS WEEKS) -->
-              <div class="cadence-switcher-pill">
-                <button class="cadence-btn" id="btnCadenceMonth" onclick="setCadence('month')">Mo</button>
-                <button class="cadence-btn active" id="btnCadenceWeek" onclick="setCadence('week')">Wk</button>
-              </div>
-              <button class="preset-btn" style="padding:0.2rem 0.48rem; font-size:0.68rem;" onclick="applyPreset(1000, 50, 2.0, 2.0, 20, 4, 'week')" title="Reset to default preset">Reset</button>
-            </div>
-          </div>
-
-          <div class="controls-inner-grid">
-            <!-- 1. Initial Balance -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name">Initial Bal</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numInitialBalance" class="control-input" value="$1,000">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideInitialBalance" min="500" max="100000" step="500" value="1000" style="--slider-fill: 0.5%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
-
-            <!-- 2. Win Rate -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name">Win Rate</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numWinRate" class="control-input" value="50%">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideWinRate" min="10" max="95" step="1" value="50" style="--slider-fill: 47.1%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
-
-            <!-- 3. Risk Per Trade -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label" style="display:flex; align-items:center; gap:0.25rem;">
-                  <span class="param-card-name" id="lblRiskPerTrade">Risk</span>
-                  <div class="risk-mode-pill">
-                    <button type="button" class="risk-mode-btn active" id="btnRiskModePct" onclick="setRiskType('pct')">%</button>
-                    <button type="button" class="risk-mode-btn" id="btnRiskModeFixed" onclick="setRiskType('fixed')">$</button>
-                  </div>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numRiskPerTrade" class="control-input" value="2.0%">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideRiskPerTrade" min="0.1" max="10.0" step="0.1" value="2.0" style="--slider-fill: 19.2%;">
-              </div>
-              <div class="param-card-bottom">
-                <div class="param-quick-pills" id="wrapRiskQuickPills"></div>
-              </div>
-            </div>
-
-            <!-- 4. Reward Ratio -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name">R:R Ratio</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numRewardRatio" class="control-input" value="2.0">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideRewardRatio" min="0.5" max="5.0" step="0.1" value="2.0" style="--slider-fill: 33.3%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
-
-            <!-- 5. Dynamic Trades Per Period (Month or Week) -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name" id="lblTradesCadence">Trades/Wk</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numTradesCadence" class="control-input" value="20">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideTradesCadence" min="1" max="50" step="1" value="20" style="--slider-fill: 38.8%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
-
-            <!-- 6. Dynamic Total Periods (Months or Weeks) -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name" id="lblHorizonCadence">Weeks</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numHorizonCadence" class="control-input" value="4">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideHorizonCadence" min="1" max="52" step="1" value="4" style="--slider-fill: 5.9%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
-
-            <!-- 7. Break-Even % -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name">Break-Even</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numBreakEven" class="control-input" value="0%">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideBreakEven" min="0" max="30" step="1" value="0" style="--slider-fill: 0%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
-
-            <!-- 8. MC Iterations -->
-            <div class="param-card">
-              <div class="param-card-top">
-                <div class="param-card-label">
-                  <span class="param-card-name">Iterations</span>
-                </div>
-                <div class="param-input-wrap">
-                  <input type="text" id="numIterations" class="control-input" value="1,000">
-                </div>
-              </div>
-              <div class="param-slider-wrap">
-                <input type="range" id="slideIterations" min="200" max="2500" step="100" value="1000" style="--slider-fill: 34.8%;">
-              </div>
-              <div class="param-card-bottom"></div>
-            </div>
+            <button class="preset-btn" style="padding:0.2rem 0.45rem; font-size:0.68rem;" onclick="applyPreset(1000, 50, 2.0, 2.0, 20, 4, 'week')" title="Reset to default preset">Reset</button>
           </div>
         </div>
 
-        <!-- 2. MAIN STATS PANEL (RIGHT): MONTE CARLO SIMULATED DATA ONLY (TABLE DEFAULT) -->
+        <div class="controls-inner-grid">
+          <!-- 1. Initial Balance -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name">Initial Bal</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numInitialBalance" class="control-input" value="$1,000">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideInitialBalance" min="500" max="100000" step="500" value="1000" style="--slider-fill: 0.5%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+
+          <!-- 2. Win Rate -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name">Win Rate</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numWinRate" class="control-input" value="50%">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideWinRate" min="10" max="95" step="1" value="50" style="--slider-fill: 47.1%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+
+          <!-- 3. Risk Per Trade -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label" style="display:flex; align-items:center; gap:0.25rem;">
+                <span class="param-card-name" id="lblRiskPerTrade">Risk</span>
+                <div class="risk-mode-pill">
+                  <button type="button" class="risk-mode-btn active" id="btnRiskModePct" onclick="setRiskType('pct')">%</button>
+                  <button type="button" class="risk-mode-btn" id="btnRiskModeFixed" onclick="setRiskType('fixed')">$</button>
+                </div>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numRiskPerTrade" class="control-input" value="2.0%">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideRiskPerTrade" min="0.1" max="10.0" step="0.1" value="2.0" style="--slider-fill: 19.2%;">
+            </div>
+            <div class="param-card-bottom">
+              <div class="param-quick-pills" id="wrapRiskQuickPills"></div>
+            </div>
+          </div>
+
+          <!-- 4. Reward Ratio -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name">R:R Ratio</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numRewardRatio" class="control-input" value="2.0">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideRewardRatio" min="0.5" max="5.0" step="0.1" value="2.0" style="--slider-fill: 33.3%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+
+          <!-- 5. Dynamic Trades Per Period -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name" id="lblTradesCadence">Trades/Wk</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numTradesCadence" class="control-input" value="20">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideTradesCadence" min="1" max="50" step="1" value="20" style="--slider-fill: 38.8%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+
+          <!-- 6. Dynamic Total Periods -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name" id="lblHorizonCadence">Weeks</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numHorizonCadence" class="control-input" value="4">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideHorizonCadence" min="1" max="52" step="1" value="4" style="--slider-fill: 5.9%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+
+          <!-- 7. Break-Even % -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name">Break-Even</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numBreakEven" class="control-input" value="0%">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideBreakEven" min="0" max="30" step="1" value="0" style="--slider-fill: 0%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+
+          <!-- 8. MC Iterations -->
+          <div class="param-card">
+            <div class="param-card-top">
+              <div class="param-card-label">
+                <span class="param-card-name">Iterations</span>
+              </div>
+              <div class="param-input-wrap">
+                <input type="text" id="numIterations" class="control-input" value="1,000">
+              </div>
+            </div>
+            <div class="param-slider-wrap">
+              <input type="range" id="slideIterations" min="200" max="2500" step="100" value="1000" style="--slider-fill: 34.8%;">
+            </div>
+            <div class="param-card-bottom"></div>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-reroll-btn" onclick="rerollRandomPath()" title="Re-roll randomized simulation run">
+          <span>🎲</span> Re-roll Simulation
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT WORKSPACE: 2-ROW BENTO -->
+    <div class="workspace-bento-column">
+
+      <!-- BENTO ROW 1: MAIN STATS (LEFT) & CURRENT STATS (RIGHT) -->
+      <div class="bento-top-row">
+        <!-- 1. MAIN STATS PANEL: MONTE CARLO SIMULATED DATA ONLY (TABLE DEFAULT) -->
         <div class="panel-card stats-table-panel">
           <div class="panel-header-row">
             <div>
               <span class="panel-header-title">📊 Main Stats</span>
               <div class="stats-panel-subtitle" id="mainSimSubtitle">Simulated Data Only • 1,000 Runs</div>
             </div>
-            <!-- VIEW TOGGLER: TABLE (DEFAULT) VS CARDS -->
             <div class="cal-view-pill">
               <button type="button" class="cal-view-btn active" id="btnStatsLayoutTable" onclick="switchStatsLayout('table')" title="Table View (Default)">
                 <span>📑</span> Table
@@ -2438,7 +2484,7 @@
                   <td>
                     <div class="matrix-cell">
                       <div class="matrix-label">Best P&amp;L (P95)</div>
-                      <div class="matrix-val" id="dispTopBestPnL">+$0</div>
+                      <div class="matrix-val val-green" id="dispTopBestPnL">+$0</div>
                     </div>
                   </td>
                   <td id="cardTopTotalPnL" class="highlight-profit">
@@ -2498,7 +2544,7 @@
                   <td>
                     <div class="matrix-cell">
                       <div class="matrix-label">Worst Drawdown</div>
-                      <div class="matrix-val" id="dispTopWorstDD">-0.0%</div>
+                      <div class="matrix-val val-red" id="dispTopWorstDD">-0.0%</div>
                     </div>
                   </td>
                   <td>
@@ -2521,65 +2567,50 @@
           <!-- 2. CARDS VIEW (3x4 PURE MONTE CARLO SIMULATED DATA) -->
           <div id="statsViewCardsWrap" class="stats-cards-wrapper" style="display:none;">
             <div class="stats-cards-grid">
-              <!-- Row 1: Best P&L (P95) | Median Net P&L | Median Return -->
               <div class="hero-card">
                 <div class="hero-label">Best P&amp;L (P95)</div>
-                <div class="hero-val" id="dispCardBestPnL">+$0</div>
+                <div class="hero-val val-green" id="dispCardBestPnL">+$0</div>
               </div>
-
               <div class="hero-card highlight-profit" id="cardTileTotalPnL">
                 <div class="hero-label">Median Net P&amp;L</div>
                 <div class="hero-val val-green" id="dispCardTotalPnL">+$0</div>
               </div>
-
               <div class="hero-card highlight-profit" id="cardTileTotalPnLPct">
                 <div class="hero-label">Median Return</div>
                 <div class="hero-val val-green" id="dispCardTotalPnLPct">+0.0%</div>
               </div>
-
-              <!-- Row 2: Final Balance | Max Win Streak | Sim Profit Factor -->
               <div class="hero-card highlight-blue" id="cardTileFinalBal">
                 <div class="hero-label">Final Balance</div>
                 <div class="hero-val val-blue" id="dispCardFinalBal">$1,000</div>
               </div>
-
               <div class="hero-card">
                 <div class="hero-label">Max Win Streak</div>
                 <div class="hero-val" id="dispCardMaxWinStreak">0</div>
               </div>
-
               <div class="hero-card">
                 <div class="hero-label">Sim Profit Factor</div>
                 <div class="hero-val" id="dispCardPF">0.00</div>
               </div>
-
-              <!-- Row 3 (PURPLE): Max Drawdown | Max Loss Streak | Risk of Ruin -->
               <div class="hero-card highlight-purple" id="cardTileMaxDD">
                 <div class="hero-label">Max Drawdown</div>
                 <div class="hero-val val-purple" id="dispCardMedianDD">-0.0%</div>
               </div>
-
               <div class="hero-card highlight-purple" id="cardTileMaxLossStreak">
                 <div class="hero-label">Max Loss Streak</div>
                 <div class="hero-val val-purple" id="dispCardMaxLossStreak">0</div>
               </div>
-
               <div class="hero-card highlight-purple" id="cardTileRiskOfRuin">
                 <div class="hero-label">Risk of Ruin</div>
                 <div class="hero-val val-purple" id="dispCardRuin">0.0%</div>
               </div>
-
-              <!-- Row 4: Worst Drawdown | Odds >20% DD | Worst P&L (P5) -->
               <div class="hero-card">
                 <div class="hero-label">Worst Drawdown</div>
-                <div class="hero-val" id="dispCardWorstDD">-0.0%</div>
+                <div class="hero-val val-red" id="dispCardWorstDD">-0.0%</div>
               </div>
-
               <div class="hero-card">
                 <div class="hero-label">Odds &gt;20% DD</div>
                 <div class="hero-val" id="dispCardDD20">0.0%</div>
               </div>
-
               <div class="hero-card">
                 <div class="hero-label">Worst P&amp;L (P5)</div>
                 <div class="hero-val" id="dispCardWorstPnL">$0</div>
@@ -2587,43 +2618,15 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- ROW 2: SHORTER CAPITAL TRAJECTORY (LEFT) & 3x3 CURRENT STATS TABLE (RIGHT) -->
-      <div class="chart-current-split-grid">
-        <!-- CAPITAL TRAJECTORY CHART -->
-        <div class="panel-card chart-panel">
-          <div class="panel-header-row">
-            <span class="panel-header-title">📈 Capital Trajectory</span>
-            <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-              <!-- RESOLUTION SWITCHER: PER TRADE (DEFAULT) | DAY | WEEK -->
-              <div class="chart-pill-switcher">
-                <button class="chart-pill-btn active" id="btnResTrade" onclick="setChartResolution('trade')" title="Resolution: Per Trade (Default)">Per Trade</button>
-                <button class="chart-pill-btn" id="btnResDay" onclick="setChartResolution('day')" title="Resolution: Daily Aggregation">Day</button>
-                <button class="chart-pill-btn" id="btnResWeek" onclick="setChartResolution('week')" title="Resolution: Weekly Aggregation">Week</button>
-              </div>
-              <!-- MODE SWITCHER: EV | MC FAN -->
-              <div class="chart-pill-switcher">
-                <button class="chart-pill-btn active" id="tabExpectedCurve" onclick="switchChartMode('ev')">Expected</button>
-                <button class="chart-pill-btn" id="tabMonteCarlo" onclick="switchChartMode('mc')">MC Fan</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="canvas-wrap">
-            <canvas id="projectionCanvas"></canvas>
-          </div>
-          <div class="chart-legend-row" id="chartLegend"></div>
-        </div>
-
-        <!-- CURRENT SIMULATION STATS (3x3 TABLE BESIDE EQUITY CURVE) -->
+        <!-- 2. CURRENT SIMULATION STATS (3x3 TABLE) -->
         <div class="panel-card current-stats-panel">
           <div class="panel-header-row">
             <div>
               <span class="panel-header-title">⚡ Current Stats</span>
               <div class="stats-panel-subtitle" id="currentSimPathLabel">Active Simulation • 50th % Path</div>
             </div>
-            <button type="button" class="cal-nav-btn" onclick="rerollRandomPath()" title="Re-roll current simulation run" style="padding:0.2rem 0.48rem; font-size:0.68rem; font-weight:600;">🎲 Re-roll</button>
+            <button type="button" class="cal-nav-btn" onclick="rerollRandomPath()" title="Re-roll current simulation run" style="padding:0.22rem 0.52rem; font-size:0.68rem; font-weight:600;">🎲 Re-roll</button>
           </div>
 
           <div class="stats-table-wrapper">
@@ -2695,15 +2698,162 @@
         </div>
       </div>
 
-      <!-- 4. QUANT RISK & VARIANCE CHIPS (BOX 4) -->
-      <div class="panel-card">
-        <div class="panel-header-row">
-          <span class="panel-header-title">⚡ Quant Risk & Variance</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);">1,000 Iterations</span>
+      <!-- BENTO ROW 2: CAPITAL TRAJECTORY (LEFT) & SIMULATED P&L CALENDAR (RIGHT) -->
+      <div class="bento-bottom-row">
+        <!-- CAPITAL TRAJECTORY CHART -->
+        <div class="panel-card chart-panel">
+          <div class="panel-header-row">
+            <span class="panel-header-title">📈 Capital Trajectory</span>
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+              <div class="chart-pill-switcher">
+                <button class="chart-pill-btn active" id="btnResTrade" onclick="setChartResolution('trade')" title="Resolution: Per Trade (Default)">Per Trade</button>
+                <button class="chart-pill-btn" id="btnResDay" onclick="setChartResolution('day')" title="Resolution: Daily Aggregation">Day</button>
+                <button class="chart-pill-btn" id="btnResWeek" onclick="setChartResolution('week')" title="Resolution: Weekly Aggregation">Week</button>
+              </div>
+              <div class="chart-pill-switcher">
+                <button class="chart-pill-btn active" id="tabExpectedCurve" onclick="switchChartMode('ev')">Expected</button>
+                <button class="chart-pill-btn" id="tabMonteCarlo" onclick="switchChartMode('mc')">MC Fan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="projectionCanvas"></canvas>
+          </div>
+          <div class="chart-legend-row" id="chartLegend"></div>
         </div>
-        <div class="compact-metrics-grid">
+
+        <!-- SIMULATED P&L CALENDAR -->
+        <div class="panel-card calendar-full-column-panel calendar-execution-panel" id="calFullColumnPanel">
+          <div class="panel-header-row">
+            <span class="panel-header-title">
+              <span>📅</span> Simulated P&amp;L Calendar
+            </span>
+
+            <!-- VIEW SWITCHER PILL (Month / Week / Turn-by-Turn) -->
+            <div class="cal-view-pill">
+              <button class="cal-view-btn active" id="btnCalViewMonth" onclick="switchCalView('month')">
+                <span>📅</span> Full Month
+              </button>
+              <button class="cal-view-btn" id="btnCalViewWeek" onclick="switchCalView('week')">
+                <span>📊</span> Weekly
+              </button>
+              <button class="cal-view-btn" id="btnCalViewTrade" onclick="switchCalView('trade')">
+                <span>⚡</span> Trades
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTROLS STRIP -->
+          <div class="cal-controls-strip">
+            <div class="cal-nav-group">
+              <button class="cal-nav-btn" onclick="navCalPrev()">&larr;</button>
+              <div class="cal-period-label" id="calPeriodLabel">Month 1 (Oct 2026)</div>
+              <button class="cal-nav-btn" onclick="navCalNext()">&rarr;</button>
+              <select id="calMonthJumpSelect" class="cal-path-select" onchange="jumpCalMonth(this.value)"></select>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:0.35rem; font-size:0.75rem; flex-wrap:wrap;">
+              <button class="cal-nav-btn active" id="btnToggleWeekends" onclick="toggleWeekends()" title="Toggle weekends in calendar view" style="font-weight:600;">
+                <span>🗓️</span> Wknds: Off
+              </button>
+              <button class="cal-nav-btn active" id="btnToggleCalHighlights" onclick="toggleCalHighlights()" title="Toggle highlights on or off" style="font-weight:600;">
+                <span>🎨</span> Highlights: On
+              </button>
+              <select id="calPathSelect" class="cal-path-select" onchange="changeCalPath(this.value)">
+                <option value="p50">50th % Median</option>
+                <option value="p95">95th % Best</option>
+                <option value="p5">5th % Stress</option>
+                <option value="random">🎲 Random Run</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- SUMMARY STATS BAR -->
+          <div class="cal-stat-bar">
+            <div class="cal-stat-chip">P&amp;L: <strong id="calStatPnL" class="val-green">+$0.00</strong></div>
+            <div class="cal-stat-chip">WR: <strong id="calStatWinRate">0%</strong></div>
+            <div class="cal-stat-chip">Days: <strong id="calStatDayRatio">0W / 0L</strong></div>
+            <div class="cal-stat-chip">Trds: <strong id="calStatTradesCount">0</strong></div>
+            <div class="cal-stat-chip">End Bal: <strong id="calStatEndingBal">$0.00</strong></div>
+          </div>
+
+          <!-- 1. FULL MONTH VIEW -->
+          <div id="calViewMonthWrap" style="display:block;">
+            <div class="cal-scroll-wrapper">
+              <div class="cal-days-header-grid hide-weekends" id="calDaysHeaderGrid">
+                <div class="cal-col-name" id="calColSun">Sun</div><div class="cal-col-name">Mon</div><div class="cal-col-name">Tue</div>
+                <div class="cal-col-name">Wed</div><div class="cal-col-name">Thu</div><div class="cal-col-name">Fri</div><div class="cal-col-name" id="calColSat">Sat</div>
+                <div class="cal-col-name cal-col-summary-name">Wk Sum</div>
+              </div>
+              <div class="cal-days-grid hide-weekends" id="calMonthDaysGrid"></div>
+            </div>
+          </div>
+
+          <!-- 2. WEEKLY CALENDAR VIEW (EACH BOX = 1 WEEK OF DATA) -->
+          <div id="calViewWeekWrap" style="display:none;">
+            <div class="weekly-calendar-header-bar">
+              <div class="weekly-filter-pills" id="weeklyFilterPills"></div>
+              <div class="weekly-summary-stats" id="weeklySummaryStats"></div>
+            </div>
+            <div class="cal-scroll-wrapper" style="max-height: 310px; overflow-y: auto;">
+              <div class="cal-weekly-grid" id="calWeeklyBoxesGrid"></div>
+            </div>
+          </div>
+
+          <!-- 3. TRADES TURN-BY-TURN VIEW -->
+          <div id="calViewTradeWrap" style="display:none;">
+            <div class="trade-filter-bar">
+              <div class="trade-filter-tabs">
+                <button class="filter-tab-btn active" id="btnFilterAll" onclick="filterTradesView('all')">All (<span id="countFilterAll">0</span>)</button>
+                <button class="filter-tab-btn" id="btnFilterWins" onclick="filterTradesView('wins')">Wins (<span id="countFilterWins">0</span>)</button>
+                <button class="filter-tab-btn" id="btnFilterLosses" onclick="filterTradesView('losses')">Losses (<span id="countFilterLosses">0</span>)</button>
+              </div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">
+                Click tile to inspect
+              </div>
+            </div>
+            <div class="cal-trades-grid" id="calTradeTilesGrid"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOWER ANALYTICS ROW: EXECUTION INSPECTOR + QUANT RISK & VARIANCE -->
+  <div class="lower-analytics-grid">
+    <!-- EXECUTION INSPECTOR DECK -->
+    <div class="panel-card" style="padding:1.15rem;">
+      <div class="cal-inspector-deck" id="calInspectorDeck" style="margin-top:0; border:none; padding:0; background:transparent;">
+        <div class="cal-inspector-header">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <span style="font-size:1.15rem;">🔍</span>
+            <div>
+              <div class="cal-inspector-title" id="inspectorTitle">📅 Daily Trade &amp; Execution Inspector</div>
+              <div class="cal-inspector-subtitle" id="inspectorSubtitle">Click any calendar cell above to drill down into exact trade executions</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;" id="inspectorHeaderBadges">
+            <span class="badge" id="inspectorBadgeTrades">0 Trades</span>
+            <span class="pill-pct pill-blue" id="inspectorBadgePnL">$0.00</span>
+            <button class="cal-nav-btn" id="inspectorOpenModalBtn" onclick="openActiveDayModal()" style="font-size:0.75rem; padding:0.25rem 0.65rem; display:none;">View Modal &rarr;</button>
+          </div>
+        </div>
+
+        <div id="inspectorContent"></div>
+      </div>
+    </div>
+
+    <!-- QUANT RISK & VARIANCE CHIPS -->
+    <div class="panel-card" style="padding:1.15rem;">
+      <div class="panel-header-row" style="margin-bottom:0.85rem;">
+        <span class="panel-header-title">⚡ Quant Risk &amp; Variance</span>
+        <span style="font-size:0.75rem; color:var(--text-muted);" id="quantRiskIterSub">1,000 Iterations</span>
+      </div>
+      <div class="compact-metrics-grid">
         <div class="metric-chip">
-          <span class="chip-title">Median Net P&L</span>
+          <span class="chip-title">Median Net P&amp;L</span>
           <div class="chip-value val-blue" id="statMedianNet">+$12,389</div>
           <span class="chip-sub" id="statMedianBal">Final: $15,389</span>
         </div>
@@ -2750,161 +2900,34 @@
           <span class="chip-sub">Pain point odds</span>
         </div>
       </div>
-      </div>
-
-      <!-- 5. WEEKLY COMPOUNDING MATRIX (BOX 5) -->
-      <!-- 4. MONTHLY / WEEKLY P&L MATRIX -->
-      <div class="panel-card">
-        <div class="panel-header-row">
-          <span class="panel-header-title" id="tableMatrixTitle">📊 Weekly Compounding Matrix</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);" id="tableTotalTradesSummary">80 Total Trades</span>
-        </div>
-        <div class="table-scroll-area">
-          <table>
-            <thead>
-              <tr>
-                <th id="thPeriodCol">Week</th>
-                <th>Trades</th>
-                <th>Start Capital</th>
-                <th>Period Net P&L</th>
-                <th>Return %</th>
-                <th>End Capital</th>
-                <th>Cumulative P&L</th>
-                <th>P50 Median</th>
-                <th>P95 Best</th>
-                <th>P5 Worst</th>
-              </tr>
-            </thead>
-            <tbody id="monthlyTableBody"></tbody>
-          </table>
-        </div>
-      </div>
     </div>
+  </div>
 
-    <!-- RIGHT COLUMN: BLUE CONTAINER [PNL CALENDAR] -->
-    <div class="right-dashboard-column">
-      <div class="panel-card calendar-full-column-panel calendar-execution-panel" id="calFullColumnPanel">
-        <div class="panel-header-row">
-          <span class="panel-header-title">
-            <span>📅</span> Simulated P&L Calendar
-          </span>
-
-          <!-- VIEW SWITCHER PILL (Month / Week / Turn-by-Turn) -->
-          <div class="cal-view-pill">
-            <button class="cal-view-btn active" id="btnCalViewMonth" onclick="switchCalView('month')">
-              <span>📅</span> Full Month
-            </button>
-            <button class="cal-view-btn" id="btnCalViewWeek" onclick="switchCalView('week')">
-              <span>📊</span> Weekly Calendar
-            </button>
-            <button class="cal-view-btn" id="btnCalViewTrade" onclick="switchCalView('trade')">
-              <span>⚡</span> Turn-by-Turn
-            </button>
-          </div>
-        </div>
-
-        <!-- CONTROLS STRIP -->
-        <div class="cal-controls-strip">
-          <div class="cal-nav-group">
-            <button class="cal-nav-btn" onclick="navCalPrev()">&larr; Prev</button>
-            <div class="cal-period-label" id="calPeriodLabel">Month 1 (October 2026)</div>
-            <button class="cal-nav-btn" onclick="navCalNext()">Next &rarr;</button>
-            <select id="calMonthJumpSelect" class="cal-path-select" onchange="jumpCalMonth(this.value)">
-              <!-- Populated by JS -->
-            </select>
-          </div>
-
-          <!-- TRAJECTORY PATH & WEEKEND TOGGLE -->
-          <div style="display:flex; align-items:center; gap:0.45rem; font-size:0.8125rem; flex-wrap:wrap;">
-            <button class="cal-nav-btn active" id="btnToggleWeekends" onclick="toggleWeekends()" title="Toggle weekends in calendar view" style="font-weight:600;">
-              <span>🗓️</span> Weekends: Off
-            </button>
-            <button class="cal-nav-btn active" id="btnToggleCalHighlights" onclick="toggleCalHighlights()" title="Toggle calendar profit/loss highlights on or off" style="font-weight:600;">
-              <span>🎨</span> Highlights: On
-            </button>
-            <span style="color:var(--text-muted); font-weight:500;">Path:</span>
-            <select id="calPathSelect" class="cal-path-select" onchange="changeCalPath(this.value)">
-              <option value="p50">50th % Median Path</option>
-              <option value="p95">95th % Best Run</option>
-              <option value="p5">5th % Stress Run</option>
-              <option value="random">🎲 Random Run</option>
-            </select>
-            <button class="cal-nav-btn" onclick="rerollRandomPath()" title="Re-roll randomized simulation run">🎲 Re-roll</button>
-          </div>
-        </div>
-
-        <!-- SUMMARY STATS BAR -->
-        <div class="cal-stat-bar">
-          <div class="cal-stat-chip">P&L: <strong id="calStatPnL" class="val-green">+$0.00</strong></div>
-          <div class="cal-stat-chip">WR: <strong id="calStatWinRate">0%</strong></div>
-          <div class="cal-stat-chip">Days: <strong id="calStatDayRatio">0W / 0L</strong></div>
-          <div class="cal-stat-chip">Trds: <strong id="calStatTradesCount">0</strong></div>
-          <div class="cal-stat-chip">End Bal: <strong id="calStatEndingBal">$0.00</strong></div>
-        </div>
-
-        <!-- 1. FULL MONTH VIEW -->
-        <div id="calViewMonthWrap" style="display:block;">
-          <div class="cal-scroll-wrapper">
-          <div class="cal-days-header-grid hide-weekends" id="calDaysHeaderGrid">
-            <div class="cal-col-name" id="calColSun">Sun</div><div class="cal-col-name">Mon</div><div class="cal-col-name">Tue</div>
-            <div class="cal-col-name">Wed</div><div class="cal-col-name">Thu</div><div class="cal-col-name">Fri</div><div class="cal-col-name" id="calColSat">Sat</div>
-            <div class="cal-col-name cal-col-summary-name">Wk Sum</div>
-          </div>
-          <div class="cal-days-grid hide-weekends" id="calMonthDaysGrid"></div>
-          </div>
-
-          <!-- ACTIVE DAY & RUN EXECUTION INSPECTOR DECK (FILLS VERTICAL SPACE IN RIGHT COLUMN) -->
-          <div class="cal-inspector-deck" id="calInspectorDeck">
-            <div class="cal-inspector-header">
-              <div style="display:flex; align-items:center; gap:0.6rem;">
-                <span style="font-size:1.15rem;">🔍</span>
-                <div>
-                  <div class="cal-inspector-title" id="inspectorTitle">📅 Daily Trade & Execution Inspector</div>
-                  <div class="cal-inspector-subtitle" id="inspectorSubtitle">Click any calendar cell above to drill down into exact trade executions</div>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:0.5rem;" id="inspectorHeaderBadges">
-                <span class="badge" id="inspectorBadgeTrades">0 Trades</span>
-                <span class="pill-pct pill-blue" id="inspectorBadgePnL">$0.00</span>
-                <button class="cal-nav-btn" id="inspectorOpenModalBtn" onclick="openActiveDayModal()" style="font-size:0.75rem; padding:0.25rem 0.65rem; display:none;">View Modal &rarr;</button>
-              </div>
-            </div>
-
-            <div id="inspectorContent">
-              <!-- Dynamically populated: either selected day's trade breakdown or month highlights -->
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. WEEKLY CALENDAR VIEW (EACH BOX = 1 WEEK OF DATA) -->
-        <div id="calViewWeekWrap" style="display:none;">
-          <div class="weekly-calendar-header-bar">
-            <div class="weekly-filter-pills" id="weeklyFilterPills"></div>
-            <div class="weekly-summary-stats" id="weeklySummaryStats"></div>
-          </div>
-          <div class="cal-scroll-wrapper" style="max-height: 650px; overflow-y: auto;">
-            <div class="cal-weekly-grid" id="calWeeklyBoxesGrid"></div>
-          </div>
-        </div>
-
-        <!-- 3. TRADES TURN-BY-TURN VIEW -->
-        <div id="calViewTradeWrap" style="display:none;">
-          <div class="trade-filter-bar">
-            <div class="trade-filter-tabs">
-              <button class="filter-tab-btn active" id="btnFilterAll" onclick="filterTradesView('all')">All (<span id="countFilterAll">0</span>)</button>
-              <button class="filter-tab-btn" id="btnFilterWins" onclick="filterTradesView('wins')">Wins (<span id="countFilterWins">0</span>)</button>
-              <button class="filter-tab-btn" id="btnFilterLosses" onclick="filterTradesView('losses')">Losses (<span id="countFilterLosses">0</span>)</button>
-            </div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">
-              Click any tile to inspect trade details
-            </div>
-          </div>
-          <div class="cal-trades-grid" id="calTradeTilesGrid"></div>
-        </div>
-
-      </div>
+  <!-- MONTHLY / WEEKLY COMPOUNDING MATRIX (FULL WIDTH) -->
+  <div class="panel-card" style="padding:1.15rem;">
+    <div class="panel-header-row" style="margin-bottom:0.85rem;">
+      <span class="panel-header-title" id="tableMatrixTitle">📊 Weekly Compounding Matrix</span>
+      <span style="font-size:0.75rem; color:var(--text-muted);" id="tableTotalTradesSummary">80 Total Trades</span>
     </div>
-
+    <div class="table-scroll-area">
+      <table>
+        <thead>
+          <tr>
+            <th id="thPeriodCol">Week</th>
+            <th>Trades</th>
+            <th>Start Capital</th>
+            <th>Period Net P&amp;L</th>
+            <th>Return %</th>
+            <th>End Capital</th>
+            <th>Cumulative P&amp;L</th>
+            <th>P50 Median</th>
+            <th>P95 Best</th>
+            <th>P5 Worst</th>
+          </tr>
+        </thead>
+        <tbody id="monthlyTableBody"></tbody>
+      </table>
+    </div>
   </div>
 
 </div>
@@ -2956,7 +2979,7 @@
     calShowWeekends = !calShowWeekends;
     const btn = document.getElementById('btnToggleWeekends');
     if (btn) {
-      btn.innerHTML = calShowWeekends ? '<span>🗓️</span> Weekends: On' : '<span>🗓️</span> Weekends: Off';
+      btn.innerHTML = calShowWeekends ? '<span>🗓️</span> Wknds: On' : '<span>🗓️</span> Wknds: Off';
       btn.classList.toggle('active', !calShowWeekends);
     }
     const headerGrid = document.getElementById('calDaysHeaderGrid');
@@ -3641,14 +3664,24 @@
     document.getElementById('statProbDD20').textContent = `${lastSimResults.dd20Rate.toFixed(1)}%`;
 
     // Update Main Stats Panel (100% Monte Carlo Simulated Data Only - Table & Cards)
+    const headerIterEl = document.getElementById('headerIterBadge');
+    if (headerIterEl) headerIterEl.textContent = `${iters.toLocaleString()} Iterations`;
+    const quantIterEl = document.getElementById('quantRiskIterSub');
+    if (quantIterEl) quantIterEl.textContent = `${iters.toLocaleString()} Iterations`;
     const mainSubEl = document.getElementById('mainSimSubtitle');
     if (mainSubEl) mainSubEl.textContent = `Simulated Data Only • ${iters.toLocaleString()} Runs`;
 
     const bestFormatted = (bestNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(bestNet)).toLocaleString();
     const topBestEl = document.getElementById('dispTopBestPnL');
     const cardBestEl = document.getElementById('dispCardBestPnL');
-    if (topBestEl) topBestEl.textContent = bestFormatted;
-    if (cardBestEl) cardBestEl.textContent = bestFormatted;
+    if (topBestEl) {
+      topBestEl.textContent = bestFormatted;
+      topBestEl.className = 'matrix-val ' + (bestNet >= 0 ? 'val-green' : 'val-red');
+    }
+    if (cardBestEl) {
+      cardBestEl.textContent = bestFormatted;
+      cardBestEl.className = 'hero-val ' + (bestNet >= 0 ? 'val-green' : 'val-red');
+    }
 
     const cardPnL = document.getElementById('cardTopTotalPnL');
     const pnlValEl = document.getElementById('dispTopTotalPnL');
@@ -3729,8 +3762,14 @@
     const worstFormatted = (worstNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(worstNet)).toLocaleString();
     const topWorstPnLEl = document.getElementById('dispTopWorstPnL');
     const cardWorstPnLEl = document.getElementById('dispCardWorstPnL');
-    if (topWorstPnLEl) topWorstPnLEl.textContent = worstFormatted;
-    if (cardWorstPnLEl) cardWorstPnLEl.textContent = worstFormatted;
+    if (topWorstPnLEl) {
+      topWorstPnLEl.textContent = worstFormatted;
+      topWorstPnLEl.className = 'matrix-val ' + (worstNet >= 0 ? 'val-green' : 'val-red');
+    }
+    if (cardWorstPnLEl) {
+      cardWorstPnLEl.textContent = worstFormatted;
+      cardWorstPnLEl.className = 'hero-val ' + (worstNet >= 0 ? 'val-green' : 'val-red');
+    }
   }
 
   /* ================================================================
