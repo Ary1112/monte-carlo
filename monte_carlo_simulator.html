@@ -167,6 +167,7 @@
       --accent-red-border: rgba(244, 63, 94, 0.40);
       --accent-blue: #38bdf8;
       --accent-blue-bg: rgba(56, 189, 248, 0.16);
+      --accent-blue-border: rgba(56, 189, 248, 0.38);
       --accent-amber: #facc15;
       --accent-purple: #c084fc;
       --accent-purple-bg: rgba(192, 132, 252, 0.18);
@@ -269,6 +270,16 @@
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.24) 0%, rgba(159, 18, 57, 0.14) 100%) !important;
       border: 1px solid rgba(244, 63, 94, 0.45) !important;
       box-shadow: 0 4px 24px rgba(244, 63, 94, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    }
+    [data-theme="glass"] .hero-card.highlight-blue {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.14) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.42) !important;
+      box-shadow: 0 4px 24px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    }
+    [data-theme="glass"] .hero-card.highlight-purple {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.22) 0%, rgba(107, 33, 168, 0.14) 100%) !important;
+      border: 1px solid rgba(192, 132, 252, 0.42) !important;
+      box-shadow: 0 4px 24px rgba(192, 132, 252, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
     }
     [data-theme="glass"] .hero-card .hero-label {
       color: var(--text-muted);
@@ -545,30 +556,109 @@
     }
 
     /* ==============================================================
-       TOP LEVEL SPLIT: STRATEGY PARAMETERS (LEFT) & STATS TABLE (RIGHT)
+       TOP LEVEL SPLIT: STRATEGY PARAMETERS (LEFT), CURRENT STATS (MID), MAIN STATS (RIGHT)
        ============================================================== */
     .strategy-stats-split-grid {
       display: grid;
-      grid-template-columns: minmax(320px, 1fr) minmax(340px, 1.12fr);
-      gap: 1.25rem;
+      grid-template-columns: minmax(235px, 0.90fr) minmax(230px, 0.88fr) minmax(295px, 1.18fr);
+      gap: 0.75rem;
       align-items: stretch;
       width: 100%;
     }
-    @media (max-width: 990px) {
+    @media (max-width: 1240px) {
+      .strategy-stats-split-grid {
+        grid-template-columns: minmax(235px, 0.95fr) minmax(240px, 1fr);
+      }
+      .stats-table-panel {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 820px) {
       .strategy-stats-split-grid {
         grid-template-columns: 1fr;
       }
+      .stats-table-panel {
+        grid-column: auto;
+      }
     }
 
-    .params-panel, .stats-table-panel {
+    .params-panel, .current-stats-panel, .stats-table-panel {
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-width: 0;
+    }
+    .strategy-stats-split-grid .panel-card {
+      padding: 0.95rem 1rem;
     }
     .params-panel .panel-header-row,
+    .current-stats-panel .panel-header-row,
     .stats-table-panel .panel-header-row {
-      margin-bottom: 0.85rem;
-      min-height: 44px;
+      margin-bottom: 0.65rem;
+      min-height: 36px;
+      gap: 0.35rem;
+    }
+    .strategy-stats-split-grid .panel-header-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+    .stats-panel-subtitle {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+      line-height: 1.2;
+    }
+
+    /* CURRENT SIMULATION STATS GRID (2x4) */
+    .current-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, 1fr);
+      gap: 0.45rem;
+      width: 100%;
+      flex: 1;
+      height: 100%;
+    }
+    .current-stats-grid .hero-card {
+      padding: 0.48rem 0.6rem;
+      min-height: 0;
+      min-width: 0;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.18rem;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
+      overflow: hidden;
+    }
+    .current-stats-grid .hero-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .current-stats-grid .hero-label {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      letter-spacing: 0.015em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .current-stats-grid .hero-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* TWIN TABLES LAYOUT FOR STATS VIEW */
@@ -648,7 +738,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(4, 1fr);
-      gap: 0.65rem 0.65rem;
+      gap: 0.45rem;
       width: 100%;
       flex: 1;
       height: 100%;
@@ -660,14 +750,14 @@
       }
     }
     .stats-cards-grid .hero-card {
-      padding: 0.65rem 0.85rem;
+      padding: 0.48rem 0.55rem;
       min-height: 0;
       min-width: 0;
-      border-radius: 8px;
+      border-radius: 7px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.25rem;
+      gap: 0.18rem;
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       transition: all 0.15s ease;
@@ -680,17 +770,17 @@
     }
     .stats-cards-grid .hero-label {
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.67rem;
       font-weight: 600;
       text-transform: capitalize;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
+      letter-spacing: 0.015em;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .stats-cards-grid .hero-val {
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-main);
       font-feature-settings: "tnum" 1;
@@ -704,33 +794,31 @@
     /* NEUTRAL TEXT BY DEFAULT FOR ALL METRICS */
     .exec-matrix-table .matrix-val,
     .stats-cards-grid .hero-val,
+    .current-stats-grid .hero-val,
     html[data-theme] .exec-matrix-table .matrix-val,
-    html[data-theme] .stats-cards-grid .hero-val {
+    html[data-theme] .stats-cards-grid .hero-val,
+    html[data-theme] .current-stats-grid .hero-val {
       color: var(--text-main);
       text-shadow: none !important;
       filter: none !important;
     }
 
-    /* ONLY TOTAL P&L AND RETURN % ARE HIGHLIGHTED (PER REQUIREMENT) */
-    #dispTopTotalPnL.val-green,
-    #dispTopTotalPnLPct.val-green,
-    #dispCardTotalPnL.val-green,
-    #dispCardTotalPnLPct.val-green,
-    html[data-theme] #dispTopTotalPnL.val-green,
-    html[data-theme] #dispTopTotalPnLPct.val-green,
-    html[data-theme] #dispCardTotalPnL.val-green,
-    html[data-theme] #dispCardTotalPnLPct.val-green {
+    /* PROFIT / LOSS COLORED VALUES IN BOTH STATS PANELS */
+    .exec-matrix-table .matrix-val.val-green,
+    .stats-cards-grid .hero-val.val-green,
+    .current-stats-grid .hero-val.val-green,
+    html[data-theme] .exec-matrix-table .matrix-val.val-green,
+    html[data-theme] .stats-cards-grid .hero-val.val-green,
+    html[data-theme] .current-stats-grid .hero-val.val-green {
       color: var(--accent-green) !important;
       font-weight: 700;
     }
-    #dispTopTotalPnL.val-red,
-    #dispTopTotalPnLPct.val-red,
-    #dispCardTotalPnL.val-red,
-    #dispCardTotalPnLPct.val-red,
-    html[data-theme] #dispTopTotalPnL.val-red,
-    html[data-theme] #dispTopTotalPnLPct.val-red,
-    html[data-theme] #dispCardTotalPnL.val-red,
-    html[data-theme] #dispCardTotalPnLPct.val-red {
+    .exec-matrix-table .matrix-val.val-red,
+    .stats-cards-grid .hero-val.val-red,
+    .current-stats-grid .hero-val.val-red,
+    html[data-theme] .exec-matrix-table .matrix-val.val-red,
+    html[data-theme] .stats-cards-grid .hero-val.val-red,
+    html[data-theme] .current-stats-grid .hero-val.val-red {
       color: var(--accent-red) !important;
       font-weight: 700;
     }
@@ -738,6 +826,8 @@
     /* Subtle box/cell highlights for Total PnL and Return % */
     #cardTileTotalPnL.highlight-profit,
     #cardTileTotalPnLPct.highlight-profit,
+    #cardCurNetPnL.highlight-profit,
+    #cardCurReturnPct.highlight-profit,
     td#cardTopTotalPnL.highlight-profit,
     td#cardTopTotalPnLPct.highlight-profit {
       background: var(--accent-green-bg) !important;
@@ -745,6 +835,8 @@
     }
     #cardTileTotalPnL.highlight-loss,
     #cardTileTotalPnLPct.highlight-loss,
+    #cardCurNetPnL.highlight-loss,
+    #cardCurReturnPct.highlight-loss,
     td#cardTopTotalPnL.highlight-loss,
     td#cardTopTotalPnLPct.highlight-loss {
       background: var(--accent-red-bg) !important;
@@ -894,8 +986,8 @@
        ============================================================== */
     .main-dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(560px, 63%) minmax(360px, 37%);
-      gap: 1.25rem;
+      grid-template-columns: minmax(600px, 65%) minmax(340px, 35%);
+      gap: 1.15rem;
       align-items: stretch;
       width: 100%;
     }
@@ -1003,13 +1095,13 @@
     }
 
     /* ==============================================================
-       STRATEGY PARAMETERS: PROFESSIONAL CARD-BASED MODULES
+       STRATEGY PARAMETERS: COMPACT 2x4 CARD MODULES
        ============================================================== */
     .controls-inner-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(4, 1fr);
-      gap: 0.65rem 0.85rem;
+      gap: 0.42rem;
       flex: 1;
       height: 100%;
     }
@@ -1022,12 +1114,12 @@
     .param-card {
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.5rem 0.75rem;
+      border-radius: 7px;
+      padding: 0.38rem 0.5rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.25rem;
+      justify-content: center;
+      gap: 0.28rem;
       min-height: 0;
       min-width: 0;
       transition: all 0.15s ease;
@@ -1042,46 +1134,66 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.25rem;
+      min-width: 0;
     }
     .param-card-label {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.28rem;
+      min-width: 0;
+      overflow: hidden;
     }
     .param-card-icon {
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       line-height: 1;
     }
     .param-card-name {
-      font-size: 0.8125rem;
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--text-main);
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .param-input-wrap {
       display: flex;
       align-items: center;
+      flex-shrink: 0;
     }
     .control-input {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      padding: 0.12rem 0.32rem;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-feature-settings: "tnum" 1;
       font-variant-numeric: tabular-nums;
-      font-size: 0.8125rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-main);
       text-align: right;
-      width: 82px;
+      width: 56px;
       outline: none;
       transition: all 0.15s ease;
     }
     .control-input:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+    }
+    .params-panel .risk-mode-pill {
+      padding: 1px;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+    .params-panel .risk-mode-btn {
+      font-size: 0.58rem;
+      padding: 0.08rem 0.26rem;
+    }
+    .params-panel .cadence-btn {
+      font-size: 0.68rem;
+      padding: 0.18rem 0.45rem;
     }
 
     /* SLIDERS: DYNAMIC ACTIVE TRACK FILL & CRISP TACTILE THUMB */
@@ -1093,7 +1205,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 4px;
       background: linear-gradient(to right, var(--accent-primary) 0%, var(--accent-primary) var(--slider-fill, 0%), var(--border-strong) var(--slider-fill, 0%), var(--border-strong) 100%);
       border-radius: 9999px;
       outline: none;
@@ -1108,12 +1220,12 @@
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #ffffff;
       border: 2px solid var(--accent-primary);
-      box-shadow: 0 0 0 2px var(--bg-base), 0 2px 5px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 1.5px var(--bg-base), 0 1px 4px rgba(0, 0, 0, 0.4);
       cursor: grab;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
@@ -1127,12 +1239,12 @@
       box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.45), 0 3px 8px rgba(0, 0, 0, 0.5);
     }
     input[type=range]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #ffffff;
       border: 2px solid var(--accent-primary);
-      box-shadow: 0 0 0 2px var(--bg-base), 0 2px 5px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 1.5px var(--bg-base), 0 1px 4px rgba(0, 0, 0, 0.4);
       cursor: grab;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
@@ -1140,13 +1252,9 @@
       transform: scale(1.22);
     }
 
-    /* CARD BOTTOM: SCALE BOUNDS + QUICK PILLS */
+    /* CARD BOTTOM: HIDDEN IN COMPACT MODE */
     .param-card-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding-top: 0.15rem;
+      display: none;
     }
     .param-scale-limits {
       display: flex;
@@ -1619,7 +1727,9 @@
     .no-cal-highlights .matrix-cell.highlight-blue,
     .no-highlights .hero-card.highlight-blue,
     .no-highlights td.highlight-blue,
-    .no-highlights .matrix-cell.highlight-blue {
+    .no-highlights .matrix-cell.highlight-blue,
+    body.no-cal-highlights .hero-card.highlight-purple,
+    body.no-cal-highlights .hero-card.highlight-blue {
       background: var(--bg-base) !important;
       border-color: var(--border-subtle) !important;
       box-shadow: none !important;
@@ -1629,6 +1739,10 @@
     .no-cal-highlights #cardTileTotalPnL.highlight-loss,
     .no-cal-highlights #cardTileTotalPnLPct.highlight-profit,
     .no-cal-highlights #cardTileTotalPnLPct.highlight-loss,
+    .no-cal-highlights #cardCurNetPnL.highlight-profit,
+    .no-cal-highlights #cardCurNetPnL.highlight-loss,
+    .no-cal-highlights #cardCurReturnPct.highlight-profit,
+    .no-cal-highlights #cardCurReturnPct.highlight-loss,
     .no-cal-highlights td#cardTopTotalPnL.highlight-profit,
     .no-cal-highlights td#cardTopTotalPnL.highlight-loss,
     .no-cal-highlights td#cardTopTotalPnLPct.highlight-profit,
@@ -1637,12 +1751,19 @@
     .no-highlights #cardTileTotalPnL.highlight-loss,
     .no-highlights #cardTileTotalPnLPct.highlight-profit,
     .no-highlights #cardTileTotalPnLPct.highlight-loss,
+    .no-highlights #cardCurNetPnL.highlight-profit,
+    .no-highlights #cardCurNetPnL.highlight-loss,
+    .no-highlights #cardCurReturnPct.highlight-profit,
+    .no-highlights #cardCurReturnPct.highlight-loss,
     .no-highlights td#cardTopTotalPnL.highlight-profit,
     .no-highlights td#cardTopTotalPnL.highlight-loss,
     .no-highlights td#cardTopTotalPnLPct.highlight-profit,
-    .no-highlights td#cardTopTotalPnLPct.highlight-loss {
+    .no-highlights td#cardTopTotalPnLPct.highlight-loss,
+    body.no-cal-highlights .hero-card.highlight-profit,
+    body.no-cal-highlights .hero-card.highlight-loss {
       background: var(--bg-base) !important;
       border-color: var(--border-subtle) !important;
+      box-shadow: none !important;
     }
 
     /* ==============================================================
@@ -2147,221 +2268,221 @@
 
     <!-- LEFT COLUMN: BLUE CONTAINER [1, 2, 3, 4, 5] -->
     <div class="left-dashboard-column">
-      <!-- TOP SPLIT: STRATEGY PARAMETERS (LEFT) & EXECUTIVE STATS TABLE (RIGHT) -->
+      <!-- TOP SPLIT: STRATEGY PARAMETERS (LEFT), CURRENT STATS (MID), MAIN STATS (RIGHT) -->
       <div class="strategy-stats-split-grid">
-        <!-- 1. STRATEGY PARAMETERS (LEFT) -->
+        <!-- 1. STRATEGY PARAMETERS (LEFT - COMPACT) -->
         <div class="panel-card params-panel">
           <div class="panel-header-row">
             <div>
-              <span class="panel-header-title">Strategy Parameters</span>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">Calibrate trading edge, capital risk allocation, and compounding horizon</div>
+              <span class="panel-header-title">Parameters</span>
+              <div class="stats-panel-subtitle">Risk &amp; compounding edge</div>
             </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <!-- CADENCE SWITCHER (MONTHS VS WEEKS) -->
-            <div class="cadence-switcher-pill">
-              <button class="cadence-btn" id="btnCadenceMonth" onclick="setCadence('month')">Months</button>
-              <button class="cadence-btn active" id="btnCadenceWeek" onclick="setCadence('week')">Weeks</button>
-            </div>
-            <button class="preset-btn" style="padding:0.25rem 0.6rem; font-size:0.75rem;" onclick="applyPreset(1000, 50, 2.0, 2.0, 20, 4, 'week')" title="Reset to default preset">Reset</button>
-          </div>
-        </div>
-
-        <div class="controls-inner-grid">
-          <!-- 1. Initial Balance -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name">Initial Balance</span>
+            <div style="display:flex; align-items:center; gap:0.35rem;">
+              <!-- CADENCE SWITCHER (MONTHS VS WEEKS) -->
+              <div class="cadence-switcher-pill">
+                <button class="cadence-btn" id="btnCadenceMonth" onclick="setCadence('month')">Mo</button>
+                <button class="cadence-btn active" id="btnCadenceWeek" onclick="setCadence('week')">Wk</button>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numInitialBalance" class="control-input" value="$1,000">
-              </div>
-            </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideInitialBalance" min="500" max="100000" step="500" value="1000" style="--slider-fill: 0.5%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('initialBalance', 1000)">$1k</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('initialBalance', 5000)">$5k</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('initialBalance', 10000)">$10k</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('initialBalance', 25000)">$25k</button>
-              </div>
+              <button class="preset-btn" style="padding:0.2rem 0.48rem; font-size:0.68rem;" onclick="applyPreset(1000, 50, 2.0, 2.0, 20, 4, 'week')" title="Reset to default preset">Reset</button>
             </div>
           </div>
 
-          <!-- 2. Win Rate -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name">Win Rate</span>
-              </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numWinRate" class="control-input" value="50%">
-              </div>
-            </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideWinRate" min="10" max="95" step="1" value="50" style="--slider-fill: 47.1%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('winRate', 45)">45%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('winRate', 50)">50%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('winRate', 55)">55%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('winRate', 60)">60%</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. Risk Per Trade -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label" style="display:flex; align-items:center; gap:0.4rem;">
-                <span class="param-card-name" id="lblRiskPerTrade">Risk / Trade</span>
-                <div class="risk-mode-pill">
-                  <button type="button" class="risk-mode-btn active" id="btnRiskModePct" onclick="setRiskType('pct')">%</button>
-                  <button type="button" class="risk-mode-btn" id="btnRiskModeFixed" onclick="setRiskType('fixed')">$</button>
+          <div class="controls-inner-grid">
+            <!-- 1. Initial Balance -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name">Initial Bal</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numInitialBalance" class="control-input" value="$1,000">
                 </div>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numRiskPerTrade" class="control-input" value="2.0%">
+              <div class="param-slider-wrap">
+                <input type="range" id="slideInitialBalance" min="500" max="100000" step="500" value="1000" style="--slider-fill: 0.5%;">
               </div>
+              <div class="param-card-bottom"></div>
             </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideRiskPerTrade" min="0.1" max="10.0" step="0.1" value="2.0" style="--slider-fill: 19.2%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills" id="wrapRiskQuickPills">
-                <button type="button" class="quick-pill" onclick="setParamValue('riskPerTrade', 0.5)">0.5%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('riskPerTrade', 1.0)">1.0%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('riskPerTrade', 1.5)">1.5%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('riskPerTrade', 2.0)">2.0%</button>
-              </div>
-            </div>
-          </div>
 
-          <!-- 4. Reward Ratio -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name">Reward Ratio (R:R)</span>
+            <!-- 2. Win Rate -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name">Win Rate</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numWinRate" class="control-input" value="50%">
+                </div>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numRewardRatio" class="control-input" value="2.0">
+              <div class="param-slider-wrap">
+                <input type="range" id="slideWinRate" min="10" max="95" step="1" value="50" style="--slider-fill: 47.1%;">
               </div>
+              <div class="param-card-bottom"></div>
             </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideRewardRatio" min="0.5" max="5.0" step="0.1" value="2.0" style="--slider-fill: 33.3%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('rewardRatio', 1.5)">1.5R</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('rewardRatio', 2.0)">2.0R</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('rewardRatio', 2.5)">2.5R</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('rewardRatio', 3.0)">3.0R</button>
-              </div>
-            </div>
-          </div>
 
-          <!-- 5. Dynamic Trades Per Period (Month or Week) -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name" id="lblTradesCadence">Trades / Week</span>
+            <!-- 3. Risk Per Trade -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label" style="display:flex; align-items:center; gap:0.25rem;">
+                  <span class="param-card-name" id="lblRiskPerTrade">Risk</span>
+                  <div class="risk-mode-pill">
+                    <button type="button" class="risk-mode-btn active" id="btnRiskModePct" onclick="setRiskType('pct')">%</button>
+                    <button type="button" class="risk-mode-btn" id="btnRiskModeFixed" onclick="setRiskType('fixed')">$</button>
+                  </div>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numRiskPerTrade" class="control-input" value="2.0%">
+                </div>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numTradesCadence" class="control-input" value="20">
+              <div class="param-slider-wrap">
+                <input type="range" id="slideRiskPerTrade" min="0.1" max="10.0" step="0.1" value="2.0" style="--slider-fill: 19.2%;">
+              </div>
+              <div class="param-card-bottom">
+                <div class="param-quick-pills" id="wrapRiskQuickPills"></div>
               </div>
             </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideTradesCadence" min="1" max="50" step="1" value="20" style="--slider-fill: 38.8%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('tradesPerPeriod', 5)">5</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('tradesPerPeriod', 10)">10</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('tradesPerPeriod', 20)">20</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('tradesPerPeriod', 30)">30</button>
-              </div>
-            </div>
-          </div>
 
-          <!-- 6. Dynamic Total Periods (Months or Weeks) -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name" id="lblHorizonCadence">Horizon (Weeks)</span>
+            <!-- 4. Reward Ratio -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name">R:R Ratio</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numRewardRatio" class="control-input" value="2.0">
+                </div>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numHorizonCadence" class="control-input" value="4">
+              <div class="param-slider-wrap">
+                <input type="range" id="slideRewardRatio" min="0.5" max="5.0" step="0.1" value="2.0" style="--slider-fill: 33.3%;">
               </div>
+              <div class="param-card-bottom"></div>
             </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideHorizonCadence" min="1" max="52" step="1" value="4" style="--slider-fill: 5.9%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('totalPeriods', 4)">4</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('totalPeriods', 12)">12</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('totalPeriods', 24)">24</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('totalPeriods', 52)">52</button>
-              </div>
-            </div>
-          </div>
 
-          <!-- 7. Break-Even % -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name">Break-Even Rate</span>
+            <!-- 5. Dynamic Trades Per Period (Month or Week) -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name" id="lblTradesCadence">Trades/Wk</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numTradesCadence" class="control-input" value="20">
+                </div>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numBreakEven" class="control-input" value="0%">
+              <div class="param-slider-wrap">
+                <input type="range" id="slideTradesCadence" min="1" max="50" step="1" value="20" style="--slider-fill: 38.8%;">
               </div>
+              <div class="param-card-bottom"></div>
             </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideBreakEven" min="0" max="30" step="1" value="0" style="--slider-fill: 0%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('breakEvenRate', 0)">0%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('breakEvenRate', 5)">5%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('breakEvenRate', 10)">10%</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('breakEvenRate', 15)">15%</button>
-              </div>
-            </div>
-          </div>
 
-          <!-- 8. MC Iterations -->
-          <div class="param-card">
-            <div class="param-card-top">
-              <div class="param-card-label">
-                <span class="param-card-name">MC Iterations</span>
+            <!-- 6. Dynamic Total Periods (Months or Weeks) -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name" id="lblHorizonCadence">Weeks</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numHorizonCadence" class="control-input" value="4">
+                </div>
               </div>
-              <div class="param-input-wrap">
-                <input type="text" id="numIterations" class="control-input" value="1,000">
+              <div class="param-slider-wrap">
+                <input type="range" id="slideHorizonCadence" min="1" max="52" step="1" value="4" style="--slider-fill: 5.9%;">
               </div>
+              <div class="param-card-bottom"></div>
             </div>
-            <div class="param-slider-wrap">
-              <input type="range" id="slideIterations" min="200" max="2500" step="100" value="1000" style="--slider-fill: 34.8%;">
-            </div>
-            <div class="param-card-bottom">
-              <div class="param-quick-pills">
-                <button type="button" class="quick-pill" onclick="setParamValue('iterations', 500)">500</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('iterations', 1000)">1k</button>
-                <button type="button" class="quick-pill" onclick="setParamValue('iterations', 2000)">2k</button>
+
+            <!-- 7. Break-Even % -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name">Break-Even</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numBreakEven" class="control-input" value="0%">
+                </div>
               </div>
+              <div class="param-slider-wrap">
+                <input type="range" id="slideBreakEven" min="0" max="30" step="1" value="0" style="--slider-fill: 0%;">
+              </div>
+              <div class="param-card-bottom"></div>
+            </div>
+
+            <!-- 8. MC Iterations -->
+            <div class="param-card">
+              <div class="param-card-top">
+                <div class="param-card-label">
+                  <span class="param-card-name">Iterations</span>
+                </div>
+                <div class="param-input-wrap">
+                  <input type="text" id="numIterations" class="control-input" value="1,000">
+                </div>
+              </div>
+              <div class="param-slider-wrap">
+                <input type="range" id="slideIterations" min="200" max="2500" step="100" value="1000" style="--slider-fill: 34.8%;">
+              </div>
+              <div class="param-card-bottom"></div>
             </div>
           </div>
         </div>
-      </div>
 
-        <!-- 2. STRATEGY STATS PANEL (RIGHT): TOGGLEABLE TABLE / CARDS -->
+        <!-- 2. CURRENT SIMULATION STATS (MIDDLE - ACTIVE RUN + EXPECTED TARGET) -->
+        <div class="panel-card current-stats-panel">
+          <div class="panel-header-row">
+            <div>
+              <span class="panel-header-title">⚡ Current Stats</span>
+              <div class="stats-panel-subtitle" id="currentSimPathLabel">Active Simulation • 50th % Path</div>
+            </div>
+            <button type="button" class="cal-nav-btn" onclick="rerollRandomPath()" title="Re-roll current simulation run" style="padding:0.2rem 0.48rem; font-size:0.68rem; font-weight:600;">🎲 Re-roll</button>
+          </div>
+
+          <div class="current-stats-grid">
+            <div class="hero-card highlight-profit" id="cardCurNetPnL">
+              <div class="hero-label">Current Net P&amp;L</div>
+              <div class="hero-val val-green" id="dispCurNetPnL">+$0</div>
+            </div>
+
+            <div class="hero-card highlight-profit" id="cardCurReturnPct">
+              <div class="hero-label">Current Return</div>
+              <div class="hero-val val-green" id="dispCurReturnPct">+0.0%</div>
+            </div>
+
+            <div class="hero-card highlight-blue" id="cardCurFinalBal">
+              <div class="hero-label">Final Balance</div>
+              <div class="hero-val val-blue" id="dispCurFinalBal">$1,000</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-label">Expected Target</div>
+              <div class="hero-val" id="dispCurExpectedBal">$2,217</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-label">Sim Win Rate</div>
+              <div class="hero-val" id="dispCurWinRate">50.0%</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-label">Sim Profit Factor</div>
+              <div class="hero-val" id="dispCurPF">2.00</div>
+            </div>
+
+            <div class="hero-card highlight-purple" id="cardCurMaxDD">
+              <div class="hero-label">Run Max DD</div>
+              <div class="hero-val val-purple" id="dispCurMaxDD">-0.0%</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-label">Run Expectancy</div>
+              <div class="hero-val" id="dispCurExpectancy">+0.00%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MAIN STATS PANEL (RIGHT): MONTE CARLO SIMULATED DATA ONLY -->
         <div class="panel-card stats-table-panel">
           <div class="panel-header-row">
             <div>
-              <span class="panel-header-title">📊 Executive Performance Stats</span>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">Simulated Edge & Outcome Metrics</div>
+              <span class="panel-header-title">📊 Main Stats</span>
+              <div class="stats-panel-subtitle" id="mainSimSubtitle">Simulated Data Only • 1,000 Runs</div>
             </div>
             <!-- VIEW TOGGLER: TABLE VS CARDS -->
             <div class="cal-view-pill">
@@ -2374,27 +2495,27 @@
             </div>
           </div>
 
-          <!-- 1. TABLE VIEW (EXACT 3x4 MATRIX FROM WIREFRAME) -->
+          <!-- 1. TABLE VIEW (3x4 PURE MONTE CARLO SIMULATED DATA) -->
           <div id="statsViewTableWrap" class="stats-table-wrapper" style="display:none;">
             <table class="exec-matrix-table">
               <tbody>
                 <tr>
                   <td>
                     <div class="matrix-cell">
-                      <div class="matrix-label">Initial Balance</div>
-                      <div class="matrix-val" id="dispTopInitial">$1,000</div>
+                      <div class="matrix-label">Best P&amp;L (P95)</div>
+                      <div class="matrix-val" id="dispTopBestPnL">+$0</div>
                     </div>
                   </td>
                   <td id="cardTopTotalPnL" class="highlight-profit">
                     <div class="matrix-cell">
-                      <div class="matrix-label">Total Net P&L</div>
-                      <div class="matrix-val val-green" id="dispTopTotalPnL">+$1,217</div>
+                      <div class="matrix-label">Median Net P&amp;L</div>
+                      <div class="matrix-val val-green" id="dispTopTotalPnL">+$0</div>
                     </div>
                   </td>
                   <td id="cardTopTotalPnLPct" class="highlight-profit">
                     <div class="matrix-cell">
-                      <div class="matrix-label">Return %</div>
-                      <div class="matrix-val val-green" id="dispTopTotalPnLPct">+121.7%</div>
+                      <div class="matrix-label">Median Return</div>
+                      <div class="matrix-val val-green" id="dispTopTotalPnLPct">+0.0%</div>
                     </div>
                   </td>
                 </tr>
@@ -2402,19 +2523,19 @@
                   <td id="tdTopFinalBal" class="highlight-blue">
                     <div class="matrix-cell">
                       <div class="matrix-label">Final Balance</div>
-                      <div class="matrix-val val-blue" id="dispTopFinalBal">$2,217</div>
+                      <div class="matrix-val val-blue" id="dispTopFinalBal">$1,000</div>
                     </div>
                   </td>
                   <td>
                     <div class="matrix-cell">
                       <div class="matrix-label">Max Win Streak</div>
-                      <div class="matrix-val" id="dispTopMaxWinStreak">17</div>
+                      <div class="matrix-val" id="dispTopMaxWinStreak">0</div>
                     </div>
                   </td>
                   <td>
                     <div class="matrix-cell">
-                      <div class="matrix-label">Profit Factor</div>
-                      <div class="matrix-val" id="dispTopPF">2.00</div>
+                      <div class="matrix-label">Sim Profit Factor</div>
+                      <div class="matrix-val" id="dispTopPF">0.00</div>
                     </div>
                   </td>
                 </tr>
@@ -2422,13 +2543,13 @@
                   <td id="tdTopMaxDD" class="highlight-purple">
                     <div class="matrix-cell">
                       <div class="matrix-label">Max Drawdown</div>
-                      <div class="matrix-val val-purple" id="dispTopMedianDD">-9.1%</div>
+                      <div class="matrix-val val-purple" id="dispTopMedianDD">-0.0%</div>
                     </div>
                   </td>
                   <td id="tdTopMaxLossStreak" class="highlight-purple">
                     <div class="matrix-cell">
                       <div class="matrix-label">Max Loss Streak</div>
-                      <div class="matrix-val val-purple" id="dispTopMaxLossStreak">15</div>
+                      <div class="matrix-val val-purple" id="dispTopMaxLossStreak">0</div>
                     </div>
                   </td>
                   <td id="tdTopRiskOfRuin" class="highlight-purple">
@@ -2441,20 +2562,20 @@
                 <tr>
                   <td>
                     <div class="matrix-cell">
-                      <div class="matrix-label">Trade Expectancy</div>
-                      <div class="matrix-val" id="dispTopExpectancy">+1.00%</div>
+                      <div class="matrix-label">Worst Drawdown</div>
+                      <div class="matrix-val" id="dispTopWorstDD">-0.0%</div>
                     </div>
                   </td>
                   <td>
                     <div class="matrix-cell">
-                      <div class="matrix-label">Win %</div>
-                      <div class="matrix-val" id="dispTopWinRate">50.0%</div>
+                      <div class="matrix-label">Odds &gt;20% DD</div>
+                      <div class="matrix-val" id="dispTopDD20">0.0%</div>
                     </div>
                   </td>
                   <td>
                     <div class="matrix-cell">
-                      <div class="matrix-label">RR</div>
-                      <div class="matrix-val" id="dispTopAvgRR">1 : 2.0</div>
+                      <div class="matrix-label">Worst P&amp;L (P5)</div>
+                      <div class="matrix-val" id="dispTopWorstPnL">$0</div>
                     </div>
                   </td>
                 </tr>
@@ -2462,50 +2583,50 @@
             </table>
           </div>
 
-          <!-- 2. CARDS VIEW (DEFAULT - 3x4 GRID MATCHING WIREFRAME) -->
+          <!-- 2. CARDS VIEW (DEFAULT - 3x4 PURE MONTE CARLO SIMULATED DATA) -->
           <div id="statsViewCardsWrap" class="stats-cards-wrapper" style="display:flex;">
             <div class="stats-cards-grid">
-              <!-- Row 1: Initial Balance | Total Net P&L | Return % -->
+              <!-- Row 1: Best P&L (P95) | Median Net P&L | Median Return -->
               <div class="hero-card">
-                <div class="hero-label">Initial Balance</div>
-                <div class="hero-val" id="dispCardInitial">$1,000</div>
+                <div class="hero-label">Best P&amp;L (P95)</div>
+                <div class="hero-val" id="dispCardBestPnL">+$0</div>
               </div>
 
               <div class="hero-card highlight-profit" id="cardTileTotalPnL">
-                <div class="hero-label">Total Net P&L</div>
-                <div class="hero-val val-green" id="dispCardTotalPnL">+$1,217</div>
+                <div class="hero-label">Median Net P&amp;L</div>
+                <div class="hero-val val-green" id="dispCardTotalPnL">+$0</div>
               </div>
 
               <div class="hero-card highlight-profit" id="cardTileTotalPnLPct">
-                <div class="hero-label">Return %</div>
-                <div class="hero-val val-green" id="dispCardTotalPnLPct">+121.7%</div>
+                <div class="hero-label">Median Return</div>
+                <div class="hero-val val-green" id="dispCardTotalPnLPct">+0.0%</div>
               </div>
 
-              <!-- Row 2: Final Balance | Max Win Streak | Profit Factor -->
+              <!-- Row 2: Final Balance | Max Win Streak | Sim Profit Factor -->
               <div class="hero-card highlight-blue" id="cardTileFinalBal">
                 <div class="hero-label">Final Balance</div>
-                <div class="hero-val val-blue" id="dispCardFinalBal">$2,217</div>
+                <div class="hero-val val-blue" id="dispCardFinalBal">$1,000</div>
               </div>
 
               <div class="hero-card">
                 <div class="hero-label">Max Win Streak</div>
-                <div class="hero-val" id="dispCardMaxWinStreak">17</div>
+                <div class="hero-val" id="dispCardMaxWinStreak">0</div>
               </div>
 
               <div class="hero-card">
-                <div class="hero-label">Profit Factor</div>
-                <div class="hero-val" id="dispCardPF">2.00</div>
+                <div class="hero-label">Sim Profit Factor</div>
+                <div class="hero-val" id="dispCardPF">0.00</div>
               </div>
 
-              <!-- Row 3: Max Drawdown | Max Loss Streak | Risk of Ruin -->
+              <!-- Row 3 (PURPLE): Max Drawdown | Max Loss Streak | Risk of Ruin -->
               <div class="hero-card highlight-purple" id="cardTileMaxDD">
                 <div class="hero-label">Max Drawdown</div>
-                <div class="hero-val val-purple" id="dispCardMedianDD">-9.1%</div>
+                <div class="hero-val val-purple" id="dispCardMedianDD">-0.0%</div>
               </div>
 
               <div class="hero-card highlight-purple" id="cardTileMaxLossStreak">
                 <div class="hero-label">Max Loss Streak</div>
-                <div class="hero-val val-purple" id="dispCardMaxLossStreak">15</div>
+                <div class="hero-val val-purple" id="dispCardMaxLossStreak">0</div>
               </div>
 
               <div class="hero-card highlight-purple" id="cardTileRiskOfRuin">
@@ -2513,20 +2634,20 @@
                 <div class="hero-val val-purple" id="dispCardRuin">0.0%</div>
               </div>
 
-              <!-- Row 4: Trade Expectancy | Win % | RR -->
+              <!-- Row 4: Worst Drawdown | Odds >20% DD | Worst P&L (P5) -->
               <div class="hero-card">
-                <div class="hero-label">Trade Expectancy</div>
-                <div class="hero-val" id="dispCardExpectancy">+1.00%</div>
+                <div class="hero-label">Worst Drawdown</div>
+                <div class="hero-val" id="dispCardWorstDD">-0.0%</div>
               </div>
 
               <div class="hero-card">
-                <div class="hero-label">Win %</div>
-                <div class="hero-val" id="dispCardWinRate">50.0%</div>
+                <div class="hero-label">Odds &gt;20% DD</div>
+                <div class="hero-val" id="dispCardDD20">0.0%</div>
               </div>
 
               <div class="hero-card">
-                <div class="hero-label">RR</div>
-                <div class="hero-val" id="dispCardAvgRR">1 : 2.0</div>
+                <div class="hero-label">Worst P&amp;L (P5)</div>
+                <div class="hero-val" id="dispCardWorstPnL">$0</div>
               </div>
             </div>
           </div>
@@ -2884,7 +3005,7 @@
     const pillsWrap = document.getElementById('wrapRiskQuickPills');
 
     if (type === 'fixed') {
-      if (lbl) lbl.textContent = 'Fixed Risk / Trade';
+      if (lbl) lbl.textContent = 'Risk ($)';
       // If previous was percent, translate to dollar amount or sensible default
       const currentDollar = Math.max(10, Math.round(config.initialBalance * (config.riskPerTrade / 100)));
       config.riskPerTrade = currentDollar;
@@ -2908,7 +3029,7 @@
         `;
       }
     } else {
-      if (lbl) lbl.textContent = 'Risk / Trade';
+      if (lbl) lbl.textContent = 'Risk';
       // If previous was fixed dollar, convert back to approx % or default 2.0%
       const currentPct = Math.min(10, Math.max(0.1, Number(((config.riskPerTrade / config.initialBalance) * 100).toFixed(1)))) || 2.0;
       config.riskPerTrade = currentPct;
@@ -2955,12 +3076,12 @@
     const thCol = document.getElementById('thPeriodCol');
 
     if (mode === 'week') {
-      lblTrades.textContent = 'Trades / Week';
+      lblTrades.textContent = 'Trades/Wk';
       slideTrades.min = 1;
       slideTrades.max = 50;
       config.tradesPerPeriod = Math.max(1, Math.min(50, Math.round(config.tradesPerPeriod / 4.333) || 5));
 
-      lblHorizon.textContent = 'Horizon (Weeks)';
+      lblHorizon.textContent = 'Weeks';
       slideHorizon.min = 1;
       slideHorizon.max = 52;
       config.totalPeriods = Math.max(1, Math.min(52, Math.round(config.totalPeriods * 4.333) || 4));
@@ -2968,12 +3089,12 @@
       tableTitle.textContent = '📊 Weekly Compounding Matrix';
       thCol.textContent = 'Week';
     } else {
-      lblTrades.textContent = 'Trades / Month';
+      lblTrades.textContent = 'Trades/Mo';
       slideTrades.min = 1;
       slideTrades.max = 100;
       config.tradesPerPeriod = Math.max(1, Math.round(config.tradesPerPeriod * 4.333)) || 20;
 
-      lblHorizon.textContent = 'Horizon (Months)';
+      lblHorizon.textContent = 'Months';
       slideHorizon.min = 1;
       slideHorizon.max = 60;
       config.totalPeriods = Math.max(1, Math.round(config.totalPeriods / 4.333)) || 24;
@@ -3107,8 +3228,8 @@
     const isWeek = cadence === 'week';
     document.getElementById('btnCadenceMonth').classList.toggle('active', !isWeek);
     document.getElementById('btnCadenceWeek').classList.toggle('active', isWeek);
-    document.getElementById('lblTradesCadence').textContent = isWeek ? 'Trades / Week' : 'Trades / Month';
-    document.getElementById('lblHorizonCadence').textContent = isWeek ? 'Horizon (Weeks)' : 'Horizon (Months)';
+    document.getElementById('lblTradesCadence').textContent = isWeek ? 'Trades/Wk' : 'Trades/Mo';
+    document.getElementById('lblHorizonCadence').textContent = isWeek ? 'Weeks' : 'Months';
     document.getElementById('slideTradesCadence').max = isWeek ? 50 : 100;
     document.getElementById('slideHorizonCadence').max = isWeek ? 52 : 60;
     const scaleMaxTrades = document.getElementById('scaleMaxTrades');
@@ -3188,6 +3309,8 @@
   /* ================================================================
      5. CALCULATION ENGINE & SIMULATION LOOP
      ================================================================ */
+  let lastExpectedFinalBalance = 1000;
+
   function recalculateAll() {
     const pWin = config.winRate / 100;
     const pBE = Math.min(config.breakEvenRate / 100, 1 - pWin);
@@ -3216,104 +3339,115 @@
       edgePct = (tradeEVFactor - 1.0) * 100;
       expectedFinalBalance = config.initialBalance * Math.pow(tradeEVFactor, totalTrades);
     }
+    lastExpectedFinalBalance = expectedFinalBalance;
 
     // PROFIT FACTOR CALCULATION
     const grossWinRate = pWin * rr;
     const grossLossRate = pLoss * 1.0;
     const theoreticalPF = grossLossRate > 0 ? (grossWinRate / grossLossRate) : 99.9;
 
-    const totalProfitLoss = expectedFinalBalance - config.initialBalance;
-    const totalReturnPct = config.initialBalance > 0 ? ((expectedFinalBalance - config.initialBalance) / config.initialBalance) * 100 : 0;
-
-    // Update Top Display Elements (Both Table & Cards View)
-    // 1. Initial Balance
-    const initEl = document.getElementById('dispTopInitial');
-    if (initEl) initEl.textContent = '$' + Math.round(config.initialBalance).toLocaleString();
-    const cardInitEl = document.getElementById('dispCardInitial');
-    if (cardInitEl) cardInitEl.textContent = '$' + Math.round(config.initialBalance).toLocaleString();
-
-    // 2. Total P&L (ONLY THIS AND GAIN % ARE HIGHLIGHTED)
-    const cardPnL = document.getElementById('cardTopTotalPnL');
-    const pnlValEl = document.getElementById('dispTopTotalPnL');
-    const cardTilePnL = document.getElementById('cardTileTotalPnL');
-    const cardPnlValEl = document.getElementById('dispCardTotalPnL');
-    const pnlFormatted = (totalProfitLoss >= 0 ? '+$' : '-$') + Math.round(Math.abs(totalProfitLoss)).toLocaleString();
-
-    if (pnlValEl) {
-      pnlValEl.className = 'hero-val ' + (totalProfitLoss >= 0 ? 'val-green' : 'val-red');
-      pnlValEl.textContent = pnlFormatted;
-      if (cardPnL) cardPnL.className = 'stat-table-row ' + (totalProfitLoss >= 0 ? 'highlight-profit' : 'highlight-loss');
-    }
-    if (cardPnlValEl) {
-      cardPnlValEl.className = 'hero-val ' + (totalProfitLoss >= 0 ? 'val-green' : 'val-red');
-      cardPnlValEl.textContent = pnlFormatted;
-      if (cardTilePnL) cardTilePnL.className = 'hero-card ' + (totalProfitLoss >= 0 ? 'highlight-profit' : 'highlight-loss');
-    }
-
-    // 3. Total P&L % / Gain % (ONLY THIS AND TOTAL P&L ARE HIGHLIGHTED)
-    const cardPnLPct = document.getElementById('cardTopTotalPnLPct');
-    const pnlPctEl = document.getElementById('dispTopTotalPnLPct');
-    const cardTilePnLPct = document.getElementById('cardTileTotalPnLPct');
-    const cardPnlPctValEl = document.getElementById('dispCardTotalPnLPct');
-    const pctFormatted = (totalReturnPct >= 0 ? '+' : '') + totalReturnPct.toFixed(1) + '%';
-
-    if (pnlPctEl) {
-      pnlPctEl.className = 'hero-val ' + (totalReturnPct >= 0 ? 'val-green' : 'val-red');
-      pnlPctEl.textContent = pctFormatted;
-      if (cardPnLPct) cardPnLPct.className = 'stat-table-row ' + (totalReturnPct >= 0 ? 'highlight-profit' : 'highlight-loss');
-    }
-    if (cardPnlPctValEl) {
-      cardPnlPctValEl.className = 'hero-val ' + (totalReturnPct >= 0 ? 'val-green' : 'val-red');
-      cardPnlPctValEl.textContent = pctFormatted;
-      if (cardTilePnLPct) cardTilePnLPct.className = 'hero-card ' + (totalReturnPct >= 0 ? 'highlight-profit' : 'highlight-loss');
-    }
-
-    // 4. Final Balance
-    const finalBalEl = document.getElementById('dispTopFinalBal');
-    if (finalBalEl) finalBalEl.textContent = '$' + Math.round(expectedFinalBalance).toLocaleString();
-    const cardFinalEl = document.getElementById('dispCardFinalBal');
-    if (cardFinalEl) cardFinalEl.textContent = '$' + Math.round(expectedFinalBalance).toLocaleString();
-
-    // 5. Average RR
-    const avgRREl = document.getElementById('dispTopAvgRR');
-    if (avgRREl) avgRREl.textContent = `1 : ${config.rewardRatio.toFixed(1)}`;
-    const cardAvgRREl = document.getElementById('dispCardAvgRR');
-    if (cardAvgRREl) cardAvgRREl.textContent = `1 : ${config.rewardRatio.toFixed(1)}`;
-
-    // 6. Win Rate
-    const wrEl = document.getElementById('dispTopWinRate');
-    if (wrEl) wrEl.textContent = `${config.winRate.toFixed(1)}%`;
-    const cardWrEl = document.getElementById('dispCardWinRate');
-    if (cardWrEl) cardWrEl.textContent = `${config.winRate.toFixed(1)}%`;
-
-    // 7. Profit Factor
-    const pfStr = theoreticalPF >= 99 ? '99.9+' : theoreticalPF.toFixed(2);
-    const pfEl = document.getElementById('dispTopPF');
-    if (pfEl) pfEl.textContent = pfStr;
-    const cardPfEl = document.getElementById('dispCardPF');
-    if (cardPfEl) cardPfEl.textContent = pfStr;
-
-    // 8. Expectancy
-    const expValEl = document.getElementById('dispTopExpectancy');
-    const cardExpEl = document.getElementById('dispCardExpectancy');
-    let expFormatted = '';
-    if (isFixedRisk) {
-      const evDollar = (pWin * fixedRiskDollar * rr) - (pLoss * fixedRiskDollar);
-      expFormatted = `${evDollar >= 0 ? '+$' : '-$'}${Math.round(Math.abs(evDollar)).toLocaleString()}`;
-    } else {
-      expFormatted = `${edgePct >= 0 ? '+' : ''}${edgePct.toFixed(2)}%`;
-    }
-    if (expValEl) expValEl.textContent = expFormatted;
-    if (cardExpEl) cardExpEl.textContent = expFormatted;
-
-    // Run Monte Carlo
+    // Run Monte Carlo (updates Main Stats strictly from simulated data)
     runMonteCarloEngine(tradeEVFactor, expectedFinalBalance, pWin, pBE, riskPct, rr, totalTrades, theoreticalPF, isFixedRisk, fixedRiskDollar);
 
     buildActiveCalendarRun();
+    updateCurrentSimStats(expectedFinalBalance);
     renderChart();
     renderCompoundingTable(tradeEVFactor);
     updateMonthJumpSelect();
     renderCalendar();
+  }
+
+  function updateCurrentSimStats(expectedFinalBalance = lastExpectedFinalBalance) {
+    const trades = activeSimulatedRun || [];
+    const init = config.initialBalance;
+    const total = trades.length;
+
+    let wins = 0;
+    let grossWin = 0;
+    let grossLoss = 0;
+    let peak = init;
+    let maxDD = 0;
+    let sumPctReturns = 0;
+
+    for (let i = 0; i < total; i++) {
+      const t = trades[i];
+      const prevBal = t.balance - t.pnl;
+      if (t.outcome === 'WIN') {
+        wins++;
+        grossWin += Math.max(0, t.pnl);
+      } else if (t.outcome === 'LOSS') {
+        grossLoss += Math.abs(Math.min(0, t.pnl));
+      }
+      if (prevBal > 0) {
+        sumPctReturns += (t.pnl / prevBal) * 100;
+      }
+      if (t.balance > peak) peak = t.balance;
+      const dd = peak > 0 ? ((peak - t.balance) / peak) * 100 : 100;
+      if (dd > maxDD) maxDD = dd;
+    }
+
+    const curFinalBal = total > 0 ? trades[total - 1].balance : init;
+    const curNetPnL = curFinalBal - init;
+    const curReturnPct = init > 0 ? (curNetPnL / init) * 100 : 0;
+    const curWinRate = total > 0 ? (wins / total) * 100 : 0;
+    const curPF = grossLoss > 0 ? (grossWin / grossLoss) : (grossWin > 0 ? 99.9 : 1.0);
+
+    const pathNames = {
+      p50: '50th % Path',
+      p95: '95th % Best Run',
+      p5: '5th % Stress Run',
+      random: 'Random Run'
+    };
+    const pathSubEl = document.getElementById('currentSimPathLabel');
+    if (pathSubEl) {
+      pathSubEl.textContent = `Active Simulation • ${pathNames[calPathMode] || 'Active Run'}`;
+    }
+
+    const cardPnL = document.getElementById('cardCurNetPnL');
+    const valPnL = document.getElementById('dispCurNetPnL');
+    if (valPnL) {
+      valPnL.textContent = (curNetPnL >= 0 ? '+$' : '-$') + Math.round(Math.abs(curNetPnL)).toLocaleString();
+      valPnL.className = 'hero-val ' + (curNetPnL >= 0 ? 'val-green' : 'val-red');
+    }
+    if (cardPnL) {
+      cardPnL.className = 'hero-card ' + (curNetPnL >= 0 ? 'highlight-profit' : 'highlight-loss');
+    }
+
+    const cardRet = document.getElementById('cardCurReturnPct');
+    const valRet = document.getElementById('dispCurReturnPct');
+    if (valRet) {
+      valRet.textContent = (curReturnPct >= 0 ? '+' : '') + curReturnPct.toFixed(1) + '%';
+      valRet.className = 'hero-val ' + (curReturnPct >= 0 ? 'val-green' : 'val-red');
+    }
+    if (cardRet) {
+      cardRet.className = 'hero-card ' + (curReturnPct >= 0 ? 'highlight-profit' : 'highlight-loss');
+    }
+
+    const valFinal = document.getElementById('dispCurFinalBal');
+    if (valFinal) valFinal.textContent = '$' + Math.round(curFinalBal).toLocaleString();
+
+    const valExp = document.getElementById('dispCurExpectedBal');
+    if (valExp) valExp.textContent = '$' + Math.round(expectedFinalBalance).toLocaleString();
+
+    const valWR = document.getElementById('dispCurWinRate');
+    if (valWR) valWR.textContent = `${curWinRate.toFixed(1)}%`;
+
+    const valPF = document.getElementById('dispCurPF');
+    if (valPF) valPF.textContent = curPF >= 99 ? '99.9+' : curPF.toFixed(2);
+
+    const valDD = document.getElementById('dispCurMaxDD');
+    if (valDD) valDD.textContent = `-${maxDD.toFixed(1)}%`;
+
+    const valExpTrade = document.getElementById('dispCurExpectancy');
+    if (valExpTrade) {
+      if (config.riskType === 'fixed') {
+        const avgDollar = total > 0 ? curNetPnL / total : 0;
+        valExpTrade.textContent = (avgDollar >= 0 ? '+$' : '-$') + Math.round(Math.abs(avgDollar)).toLocaleString();
+      } else {
+        const avgPct = total > 0 ? sumPctReturns / total : 0;
+        valExpTrade.textContent = `${avgPct >= 0 ? '+' : ''}${avgPct.toFixed(2)}%`;
+      }
+    }
   }
 
   function runMonteCarloEngine(tradeEVFactor, expectedFinalBalance, pWin, pBE, riskPct, rr, totalTrades, theoreticalPF, isFixedRisk = false, fixedRiskDollar = 20) {
@@ -3328,6 +3462,7 @@
     let totalMaxLossStreak = 0;
     let totalMaxWinStreak = 0;
     const allDrawdowns = [];
+    const allPFs = [];
 
     const periodicMatrix = [];
     for (let p = 0; p <= periods; p++) periodicMatrix[p] = [];
@@ -3341,6 +3476,8 @@
       let maxDD = 0;
       let curLossStreak = 0, peakLossStreak = 0;
       let curWinStreak = 0, peakWinStreak = 0;
+      let runGrossWin = 0;
+      let runGrossLoss = 0;
 
       const runTrajectory = [bal];
       const tradeTrajectory = [bal];
@@ -3362,22 +3499,20 @@
           const r = Math.random();
           const riskDollar = isFixedRisk ? Math.min(bal, fixedRiskDollar) : (bal * riskPct);
           let tradePnL = 0;
-          let outcome = 'LOSS';
 
           if (r < pWin) {
             tradePnL = riskDollar * rr;
             bal += tradePnL;
-            outcome = 'WIN';
+            runGrossWin += tradePnL;
             curWinStreak++;
             curLossStreak = 0;
             if (curWinStreak > peakWinStreak) peakWinStreak = curWinStreak;
           } else if (r < pWin + pBE) {
-            outcome = 'BE';
             tradePnL = 0;
           } else {
             tradePnL = -riskDollar;
             bal = Math.max(0, bal + tradePnL);
-            outcome = 'LOSS';
+            runGrossLoss += riskDollar;
             curLossStreak++;
             curWinStreak = 0;
             if (curLossStreak > peakLossStreak) peakLossStreak = curLossStreak;
@@ -3399,6 +3534,8 @@
       if (peakLossStreak > totalMaxLossStreak) totalMaxLossStreak = peakLossStreak;
       if (peakWinStreak > totalMaxWinStreak) totalMaxWinStreak = peakWinStreak;
 
+      const runPF = runGrossLoss > 0 ? (runGrossWin / runGrossLoss) : (runGrossWin > 0 ? 99.9 : 1.0);
+      allPFs.push(runPF);
       allDrawdowns.push(maxDD);
       finalBalances.push(bal);
       if (i < 30) {
@@ -3409,6 +3546,7 @@
 
     finalBalances.sort((a, b) => a - b);
     allDrawdowns.sort((a, b) => a - b);
+    allPFs.sort((a, b) => a - b);
 
     const p5 = finalBalances[Math.floor(iters * 0.05)];
     const p50 = finalBalances[Math.floor(iters * 0.50)];
@@ -3416,6 +3554,7 @@
 
     const medianDD = allDrawdowns[Math.floor(iters * 0.50)];
     const worstDD = allDrawdowns[iters - 1];
+    const medianPF = allPFs[Math.floor(iters * 0.50)] || 0;
 
     const periodicPercentiles = [];
     for (let p = 0; p <= periods; p++) {
@@ -3440,6 +3579,7 @@
     lastSimResults = {
       p5, p50, p95,
       medianDD, worstDD,
+      medianPF,
       ruinRate: (ruinCount / iters) * 100,
       dd20Rate: (dd20Count / iters) * 100,
       maxLossStreak: totalMaxLossStreak,
@@ -3455,9 +3595,11 @@
 
     const init = config.initialBalance;
     const medianNet = p50 - init;
+    const medianReturnPct = init > 0 ? (medianNet / init) * 100 : 0;
     const bestNet = p95 - init;
     const worstNet = p5 - init;
 
+    // Update Quant Risk & Variance Chips
     const medEl = document.getElementById('statMedianNet');
     medEl.textContent = (medianNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(medianNet)).toLocaleString();
     medEl.className = 'chip-value ' + (medianNet >= 0 ? 'val-blue' : 'val-red');
@@ -3485,32 +3627,97 @@
 
     document.getElementById('statProbDD20').textContent = `${lastSimResults.dd20Rate.toFixed(1)}%`;
 
-    // Update Top Deck (Max Drawdown with minus sign, Streaks, Risk of Ruin) - Table & Cards
-    const topMedianDDEl = document.getElementById('dispTopMedianDD');
-    const topWorstDDEl = document.getElementById('dispTopSubWorstDD');
-    const cardMedianDDEl = document.getElementById('dispCardMedianDD');
-    const cardWorstDDEl = document.getElementById('dispCardSubWorstDD');
-    if (topMedianDDEl) topMedianDDEl.textContent = `-${medianDD.toFixed(1)}%`;
-    if (cardMedianDDEl) cardMedianDDEl.textContent = `-${medianDD.toFixed(1)}%`;
-    if (topWorstDDEl) topWorstDDEl.textContent = `Worst: -${worstDD.toFixed(1)}%`;
-    if (cardWorstDDEl) cardWorstDDEl.textContent = `Worst: -${worstDD.toFixed(1)}%`;
+    // Update Main Stats Panel (100% Monte Carlo Simulated Data Only - Table & Cards)
+    const mainSubEl = document.getElementById('mainSimSubtitle');
+    if (mainSubEl) mainSubEl.textContent = `Simulated Data Only • ${iters.toLocaleString()} Runs`;
 
-    const topLossStreakEl = document.getElementById('dispTopMaxLossStreak');
-    const cardLossStreakEl = document.getElementById('dispCardMaxLossStreak');
-    if (topLossStreakEl) topLossStreakEl.textContent = totalMaxLossStreak;
-    if (cardLossStreakEl) cardLossStreakEl.textContent = totalMaxLossStreak;
+    const bestFormatted = (bestNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(bestNet)).toLocaleString();
+    const topBestEl = document.getElementById('dispTopBestPnL');
+    const cardBestEl = document.getElementById('dispCardBestPnL');
+    if (topBestEl) topBestEl.textContent = bestFormatted;
+    if (cardBestEl) cardBestEl.textContent = bestFormatted;
+
+    const cardPnL = document.getElementById('cardTopTotalPnL');
+    const pnlValEl = document.getElementById('dispTopTotalPnL');
+    const cardTilePnL = document.getElementById('cardTileTotalPnL');
+    const cardPnlValEl = document.getElementById('dispCardTotalPnL');
+    const medianPnlFormatted = (medianNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(medianNet)).toLocaleString();
+
+    if (pnlValEl) {
+      pnlValEl.className = 'matrix-val ' + (medianNet >= 0 ? 'val-green' : 'val-red');
+      pnlValEl.textContent = medianPnlFormatted;
+      if (cardPnL) cardPnL.className = (medianNet >= 0 ? 'highlight-profit' : 'highlight-loss');
+    }
+    if (cardPnlValEl) {
+      cardPnlValEl.className = 'hero-val ' + (medianNet >= 0 ? 'val-green' : 'val-red');
+      cardPnlValEl.textContent = medianPnlFormatted;
+      if (cardTilePnL) cardTilePnL.className = 'hero-card ' + (medianNet >= 0 ? 'highlight-profit' : 'highlight-loss');
+    }
+
+    const cardPnLPct = document.getElementById('cardTopTotalPnLPct');
+    const pnlPctEl = document.getElementById('dispTopTotalPnLPct');
+    const cardTilePnLPct = document.getElementById('cardTileTotalPnLPct');
+    const cardPnlPctValEl = document.getElementById('dispCardTotalPnLPct');
+    const medianPctFormatted = (medianReturnPct >= 0 ? '+' : '') + medianReturnPct.toFixed(1) + '%';
+
+    if (pnlPctEl) {
+      pnlPctEl.className = 'matrix-val ' + (medianReturnPct >= 0 ? 'val-green' : 'val-red');
+      pnlPctEl.textContent = medianPctFormatted;
+      if (cardPnLPct) cardPnLPct.className = (medianReturnPct >= 0 ? 'highlight-profit' : 'highlight-loss');
+    }
+    if (cardPnlPctValEl) {
+      cardPnlPctValEl.className = 'hero-val ' + (medianReturnPct >= 0 ? 'val-green' : 'val-red');
+      cardPnlPctValEl.textContent = medianPctFormatted;
+      if (cardTilePnLPct) cardTilePnLPct.className = 'hero-card ' + (medianReturnPct >= 0 ? 'highlight-profit' : 'highlight-loss');
+    }
+
+    const finalBalFormatted = '$' + Math.round(p50).toLocaleString();
+    const finalBalEl = document.getElementById('dispTopFinalBal');
+    const cardFinalEl = document.getElementById('dispCardFinalBal');
+    if (finalBalEl) finalBalEl.textContent = finalBalFormatted;
+    if (cardFinalEl) cardFinalEl.textContent = finalBalFormatted;
 
     const topWinStreakEl = document.getElementById('dispTopMaxWinStreak');
     const cardWinStreakEl = document.getElementById('dispCardMaxWinStreak');
     if (topWinStreakEl) topWinStreakEl.textContent = totalMaxWinStreak;
     if (cardWinStreakEl) cardWinStreakEl.textContent = totalMaxWinStreak;
 
+    const pfStr = medianPF >= 99 ? '99.9+' : medianPF.toFixed(2);
+    const pfEl = document.getElementById('dispTopPF');
+    const cardPfEl = document.getElementById('dispCardPF');
+    if (pfEl) pfEl.textContent = pfStr;
+    if (cardPfEl) cardPfEl.textContent = pfStr;
+
+    const topMedianDDEl = document.getElementById('dispTopMedianDD');
+    const cardMedianDDEl = document.getElementById('dispCardMedianDD');
+    if (topMedianDDEl) topMedianDDEl.textContent = `-${medianDD.toFixed(1)}%`;
+    if (cardMedianDDEl) cardMedianDDEl.textContent = `-${medianDD.toFixed(1)}%`;
+
+    const topLossStreakEl = document.getElementById('dispTopMaxLossStreak');
+    const cardLossStreakEl = document.getElementById('dispCardMaxLossStreak');
+    if (topLossStreakEl) topLossStreakEl.textContent = totalMaxLossStreak;
+    if (cardLossStreakEl) cardLossStreakEl.textContent = totalMaxLossStreak;
+
     const topRuinEl = document.getElementById('dispTopRuin');
     const cardRuinEl = document.getElementById('dispCardRuin');
-    const topSubLossStreakEl = document.getElementById('dispTopSubLossStreak');
     if (topRuinEl) topRuinEl.textContent = `${lastSimResults.ruinRate.toFixed(1)}%`;
     if (cardRuinEl) cardRuinEl.textContent = `${lastSimResults.ruinRate.toFixed(1)}%`;
-    if (topSubLossStreakEl) topSubLossStreakEl.textContent = `>50% DD Odds`;
+
+    const topWorstDDEl = document.getElementById('dispTopWorstDD');
+    const cardWorstDDEl = document.getElementById('dispCardWorstDD');
+    if (topWorstDDEl) topWorstDDEl.textContent = `-${worstDD.toFixed(1)}%`;
+    if (cardWorstDDEl) cardWorstDDEl.textContent = `-${worstDD.toFixed(1)}%`;
+
+    const topDD20El = document.getElementById('dispTopDD20');
+    const cardDD20El = document.getElementById('dispCardDD20');
+    if (topDD20El) topDD20El.textContent = `${lastSimResults.dd20Rate.toFixed(1)}%`;
+    if (cardDD20El) cardDD20El.textContent = `${lastSimResults.dd20Rate.toFixed(1)}%`;
+
+    const worstFormatted = (worstNet >= 0 ? '+$' : '-$') + Math.round(Math.abs(worstNet)).toLocaleString();
+    const topWorstPnLEl = document.getElementById('dispTopWorstPnL');
+    const cardWorstPnLEl = document.getElementById('dispCardWorstPnL');
+    if (topWorstPnLEl) topWorstPnLEl.textContent = worstFormatted;
+    if (cardWorstPnLEl) cardWorstPnLEl.textContent = worstFormatted;
   }
 
   /* ================================================================
@@ -3704,6 +3911,7 @@
   function changeCalPath(path) {
     calPathMode = path;
     buildActiveCalendarRun();
+    updateCurrentSimStats(lastExpectedFinalBalance);
     renderChart();
     renderCalendar();
   }
@@ -3712,6 +3920,7 @@
     calPathMode = 'random';
     document.getElementById('calPathSelect').value = 'random';
     buildActiveCalendarRun();
+    updateCurrentSimStats(lastExpectedFinalBalance);
     renderChart();
     renderCalendar();
   }
